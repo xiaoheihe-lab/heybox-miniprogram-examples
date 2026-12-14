@@ -27,14 +27,14 @@
 | `environment` | 查看运行环境、设备信息、Agent 任务和展开的能力列表 |
 | `desktop-window` | 桌面侧栏、邀请卡编辑和实时预览 |
 
-1. 启动 `pnpm run dev`，确认预览加载了最新改动。若仍显示旧样式，先重启 Dev。截图命令会切换设备并重新加载预览页。
+1. 启动 `pnpm run dev`，确认预览加载了最新改动。若仍显示旧样式，先重启 Dev。截图命令会切换设备并重新加载预览页。多个调试台并存时，用 `HB_PREVIEW_PORT=5176 pnpm run screenshots` 指定调试台端口，将 5176 替换为实际值。
 2. 在另一终端运行 `pnpm run screenshots` 更新全部，或按名称指定受影响的页面，例如 `pnpm run screenshots category environment`。需要增加或更换展示场景时，同步修改[截图脚本](../scripts/screenshots.mjs)和 README 的图片、链接及说明。
 3. 逐张查看 [截图目录](screenshots) 中的成图。手机保留完整机身、四角和状态栏，桌面保留标题栏、窗口边框和阴影。确认内容已加载、无调试面板、临时提示或个人信息。
 4. 检查 README 渲染效果和点击原图的链接。提交时将受影响的截图和代码一起纳入；若本次任务包含推送，再核对远端 README 中的实际图片。
 
 ## 构建与提交
 
-运行 `pnpm run typecheck` 检查 TypeScript 和 Vue 模板。`pnpm run build` 会先执行类型检查、编译辅助程序，再由 SDK 校验构建产物。检查 `dist/manifest.json` 的名称、图标、封面、平台和权限。构建不会自动验证实际交互。[项目脚本](../package.json) 当前没有独立的 test 或 lint 命令。
+运行 `pnpm test` 检查 SDK 模拟场景和导航兼容。运行 `pnpm run typecheck` 检查 TypeScript 和 Vue 模板。`pnpm run build` 会先执行类型检查、编译辅助程序，再由 SDK 校验构建产物。检查 `dist/manifest.json` 的名称、图标、封面、平台和权限。构建不会自动验证实际交互。
 
 提交前检查 `git status --short` 和 `git diff --cached --check`，确保需要的新文件已加入，构建目录、辅助程序二进制和本地调试状态没有进入提交。
 

@@ -19,6 +19,7 @@ async function share() {
   show('已请求打开分享面板', '是否完成分享由你在客户端确认。');
 }
 async function screenshot() {
+  // 截图元素内的 .share-watermark-space 为宿主品牌水印预留 58px（至少 57px）。
   await hbSDK.share.screenshotElement({ element: preview.value!, delay: 100, watermarkTheme: 'light' });
   show('已请求打开图片分享', '是否完成分享由你在客户端确认。');
 }

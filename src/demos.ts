@@ -1,6 +1,6 @@
 import hbSDK from '@heybox/hb-sdk';
 
-// Each example's displayed source is extracted from this same file.
+// 标记之间的 run 会原样展示给开发者，保持函数可独立复制。
 export const demos = {
   // @demo environment.getInfo
   'environment.getInfo': { run: async () => hbSDK.environment.getInfo() },
@@ -26,17 +26,24 @@ export const demos = {
   // @demo ui.showLoading
   'ui.showLoading': {
     run: async ({ task }: { task?: () => Promise<unknown> } = {}) => {
-      let opening: ReturnType<typeof hbSDK.ui.showLoading> | undefined;
+      let opening: Promise<boolean> | undefined;
       const timer = setTimeout(() => {
-        opening = hbSDK.ui.showLoading({ dismissible: false });
+        // 宿主可能立即拒绝，不能等保存完成后才处理异常。
+        opening = hbSDK.ui.showLoading({ dismissible: false }).then(
+          () => true,
+          (error) => {
+            console.warn('无法显示加载提示', error?.code);
+            return false;
+          },
+        );
       }, 200);
       try {
         return await task?.();
       } finally {
         clearTimeout(timer);
-        if (opening) {
-          await opening.catch(() => {});
-          await hbSDK.ui.hideLoading().catch(() => {});
+        // Loading 全局共享，只清理本次成功展示的提示，保留原任务结果。
+        if (await opening) {
+          await hbSDK.ui.hideLoading().catch((error) => console.warn('无法关闭加载提示', error?.code));
         }
       }
     },

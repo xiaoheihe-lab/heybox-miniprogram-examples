@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UserNotice, warnFailure } from '../sdk-errors';
 import { onUnmounted, ref } from 'vue';
 import { useTask } from './task';
 import { demos } from '../demos';
@@ -10,7 +11,7 @@ const message = ref('我的第一张小黑盒卡片');
 const dark = defineModel<boolean>('dark');
 async function save(copy = false) {
   const text = message.value.trim();
-  if (!text) throw new Error('先填写卡片内容');
+  if (!text) throw new UserNotice('先填写卡片内容');
   if (copy) {
     await demos['device.setClipboard'].run({ text });
     return show('卡片文字已复制', '现在可以粘贴到聊天或笔记中。');
@@ -23,8 +24,11 @@ async function save(copy = false) {
       }),
   });
   show('卡片已保存', text);
-  await demos['ui.showToast'].run({ message: '卡片已保存', status: 'success' }).catch(() => {});
-  await demos['device.vibrate'].run({ intensity: 'light' }).catch(() => {});
+  // 保存已经成功，提示和震动的失败不能改写保存结果。
+  await demos['ui.showToast'].run({ message: '卡片已保存', status: 'success' })
+    .catch((error) => warnFailure('显示提示失败', error));
+  await demos['device.vibrate'].run({ intensity: 'light' })
+    .catch((error) => warnFailure('震动反馈不可用', error));
 }
 async function toggle() {
   await demos['viewport.setNavigationBarStyle'].run({ foregroundStyle: dark.value ? 'dark' : 'light' });
@@ -35,7 +39,7 @@ onUnmounted(() => {
     .setNavigationBarStyle({
       foregroundStyle: matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark',
     })
-    .catch(() => {});
+    .catch((error) => warnFailure('还原导航栏样式失败', error));
 });
 </script>
 <template>

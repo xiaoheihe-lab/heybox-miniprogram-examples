@@ -39,3 +39,7 @@ pnpm run dev
 从 [AGENTS.md](AGENTS.md) 按任务选读。第一次了解代码可先看[项目架构](docs/architecture.md)，新增功能直接看[场景开发](docs/scenarios.md)。提交前按[验证与交付](docs/verification.md)检查受影响的部分。
 
 改动小程序后，请按[截图更新流程](docs/verification.md#更新界面截图)同步更新相关预览图。Dev 运行时可执行 `pnpm run screenshots` 重截全部页面，或用 `pnpm run screenshots category environment` 只更新分类页和运行环境页。
+
+## 开源协议
+
+本项目采用 [MIT 许可证](LICENSE)。

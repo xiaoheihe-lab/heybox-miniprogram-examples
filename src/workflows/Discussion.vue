@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, onMounted, onUnmounted } from 'vue';
 import hbSDK from '@heybox/hb-sdk';
-import { failure } from './task';
+import { failure, unsupported, warnFailure } from '../sdk-errors';
 
 const api = hbSDK.post;
 const post = shallowRef<Awaited<ReturnType<typeof api.get>>>();
@@ -37,7 +37,7 @@ function showError(error: unknown) {
     showState('这里还没有讨论帖', '小程序尚未关联作者发布的公开图文帖。关联后，这里会显示真实帖子和评论。');
   else if (code === 'UNAUTHORIZED')
     showState('登录后可以参与讨论', '先登录小黑盒账号，再回来查看帖子。', true);
-  else if (['METHOD_FORBIDDEN', 'REQUEST_UNSUPPORTED'].includes(code))
+  else if (unsupported(code))
     showState('当前客户端暂不支持', '请更新小黑盒客户端后再试。');
   else showState('讨论暂时无法打开', message, true);
 }
@@ -47,26 +47,36 @@ let disposed = false,
 let stop = () => {};
 async function refresh() {
   const request = ++revision;
-  const [next, page] = await Promise.all([api.get(), api.comments.list({ limit: 10 })]);
-  if (disposed || request !== revision) return;
+  // 手动刷新和社区通知会重叠。只有最新请求能提交数据或错误。
+  const data = await Promise.all([api.get(), api.comments.list({ limit: 10 })]).catch((error) => {
+    if (!disposed && request === revision) showError(error);
+  });
+  if (!data || disposed || request !== revision) return;
+  const [next, page] = data;
   post.value = next;
   comments.value = page;
   state.value = undefined;
   if (subscribed) return;
   subscribed = true;
+  // 订阅建立时页面可能已退出，这时立即释放新返回的监听器。
   void api
     .onChange(({ changed }) => {
+      if (disposed) return;
       if (changed.includes('binding')) {
         revision++;
         showState('关联帖已变化', '请重新打开小程序查看新的讨论帖。');
       } else if (changed.some((scope) => ['content', 'stats', 'comments'].includes(scope)))
-        void refresh().catch(showError);
+        void refresh();
     })
     .then((unsubscribe) => {
       if (disposed) unsubscribe();
       else stop = unsubscribe;
     })
-    .catch(() => (subscribed = false));
+    .catch((error) => {
+      subscribed = false;
+      warnFailure('订阅讨论更新失败', error);
+      if (!disposed) feedback.value = '无法自动更新，请手动刷新评论。';
+    });
 }
 async function perform(
   task: 'refresh' | 'more' | 'like' | 'favorite' | 'open' | 'comment' | 'reply',
@@ -91,7 +101,10 @@ async function perform(
       await hbSDK.navigation.openAppPage({ target: 'post_detail', linkId: item.id });
     else {
       await api.comments.openEditor(commentId ? { replyToCommentId: commentId } : undefined);
-      feedback.value = '评论编辑器已打开，发表后评论区会刷新。';
+      // Promise 完成只表示已投递，发布结果由 onChange 驱动刷新。
+      feedback.value = subscribed
+        ? '已请求打开评论编辑器。'
+        : '已请求打开评论编辑器，发表后请手动刷新。';
     }
   } catch (error) {
     if (task === 'refresh') showError(error);

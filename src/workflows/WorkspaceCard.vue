@@ -19,7 +19,7 @@ function showLaunch(context: ReturnType<typeof hbSDK.workspaceCards.getLaunchCon
 }
 onMounted(async () => {
   try {
-    showLaunch(hbSDK.workspaceCards.getLaunchContext());
+    // 订阅会立即回放当前入口，无需额外读取快照。
     stop = hbSDK.workspaceCards.onLaunchContextChange(showLaunch);
   } catch {
     launch.value = '当前客户端无法读取工作区卡片入口';
@@ -71,6 +71,7 @@ async function perform(task: 'save-note' | 'add-card' | 'check-card') {
       await hbSDK.storage.setStorage({ key: NOTE_KEY, data: value });
 
       try {
+        // 保存已经完成。刷新只返回调度数量，不代表卡片已经重绘。
         const result = await hbSDK.workspaceCards.requestRefresh({ gameAppId: GAME_ID, cardIds: [CARD_ID] });
         setResult(
           '备忘已保存',

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UserNotice } from '../sdk-errors';
 import { ref } from 'vue';
 import { useTask } from './task';
 import { demos } from '../demos';
@@ -13,7 +14,7 @@ const key = 'example_note';
 async function read(save = false) {
   if (save) {
     const value = note.value.trim();
-    if (!value) throw new Error('先写一句便签内容');
+    if (!value) throw new UserNotice('先写一句便签内容');
     await demos['cloud.storage.setStorage'].run({ key, value });
   }
   const value = await demos['cloud.storage.getStorage'].run({ key });
@@ -23,7 +24,7 @@ async function read(save = false) {
 }
 async function remove() {
   await hbSDK.cloud.storage.removeItem(key);
-  if ((await hbSDK.cloud.storage.getStorage(key)) != null) throw new Error('删除后仍读到了便签，请稍后再试');
+  if ((await hbSDK.cloud.storage.getStorage(key)) != null) throw new UserNotice('删除后仍读到了便签，请稍后再试');
   confirming.value = false;
   note.value = '';
   keysResult.value = '';

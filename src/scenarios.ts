@@ -24,6 +24,7 @@ export const scenarios = [
       'viewport.setNavigationBarStyle',
       'ui.showToast',
       'ui.showLoading',
+      'ui.hideLoading',
       'device.vibrate',
       'device.setClipboard',
     ],
@@ -163,7 +164,6 @@ export const scenarios = [
     apiIds: [
       'workspaceCards.getStatus',
       'workspaceCards.requestAdd',
-      'workspaceCards.getLaunchContext',
       'workspaceCards.onLaunchContextChange',
       'workspaceCards.requestRefresh',
       'storage.setStorage',

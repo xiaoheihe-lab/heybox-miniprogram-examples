@@ -10,6 +10,7 @@ const games = ref<SteamGameListItem[]>([]);
 const more = ref(false);
 let offset = 0;
 async function load(append = false) {
+  // 默认查询 Steam。首次读取可能请求许可，必须从用户点击直接发起。
   const response = await demos['user.getGameList'].run({ offset: append ? offset : 0 });
   if (!response.isLogin || !response.isBound) {
     games.value = [];
@@ -20,6 +21,7 @@ async function load(append = false) {
   }
   const data = response.data;
   games.value = append ? [...games.value, ...data.gameList] : data.gameList;
+  // 使用本次响应的分页位置，重新查询时从 0 开始。
   offset = data.nextOffset;
   more.value = data.hasMore;
   if (games.value.length) show('已找到 ' + games.value.length + ' 个游戏');

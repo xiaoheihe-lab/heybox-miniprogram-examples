@@ -19,6 +19,8 @@ function format(value: number | string) {
   return Number.isNaN(d.getTime()) ? '时间未知' : date.format(d);
 }
 async function read(resolve = false) {
+  // blocked 表示条件未满足，只有用户点击返回的操作按钮才调用 resolve。
+  // empty 才是没有存档，读取列表本身不会触发同步或解析。
   const current = saves.value;
   const next =
     resolve && current?.status === 'blocked' && current.action

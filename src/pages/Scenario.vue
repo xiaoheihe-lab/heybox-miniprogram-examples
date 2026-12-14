@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { type Scenario, groups, api, summaryFor, scenarioCompatibility } from '../catalog';
+import { demos } from '../demos';
 import { sourceFor, promptFor } from '../source';
 import { highlightCode } from '../code-highlight';
 import { useNavigation } from '../navigation';
@@ -69,7 +70,7 @@ const dark = ref(false);
             <p class="reference-api-id">{{ item.id }}</p>
             <p>{{ summaryFor(item) }}</p>
             <template v-if="source">
-              <CopyButton class="text-button" :data-copy-source="item.id" :text="source" label="复制源码" />
+              <CopyButton class="text-button" :data-copy-source="item.id" :text="source" :label="item.id in demos ? '复制源码' : '复制官方示例'" />
               <pre class="code-block code-preview"><code v-html="highlightCode(source)"/></pre>
             </template>
             <a class="text-link" :href="item.docs" target="_blank" rel="noopener noreferrer">

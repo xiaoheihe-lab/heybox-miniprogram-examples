@@ -1,3 +1,4 @@
+import { warnFailure } from './sdk-errors';
 import { inject, type InjectionKey } from 'vue';
 export type Path = '/home' | '/category' | '/scenario';
 export interface PageNavigation {
@@ -11,7 +12,7 @@ export function useNavigation() {
   if (!nav) throw new Error('页面未注册');
   return {
     open: (path: Path, id?: string) =>
-      nav.push(path, id ? { id } : undefined).catch((error) => console.error('页面打开失败', error)),
-    back: () => nav.pop().catch((error) => console.error('页面返回失败', error)),
+      nav.push(path, id ? { id } : undefined).catch((error) => warnFailure('页面打开失败', error)),
+    back: () => nav.pop().catch((error) => warnFailure('页面返回失败', error)),
   };
 }

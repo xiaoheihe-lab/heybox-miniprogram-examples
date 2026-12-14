@@ -12,6 +12,7 @@ for (const name of targets) {
 }
 
 function preview(...args) {
+  if (process.env.HB_PREVIEW_PORT) args.push('--port', process.env.HB_PREVIEW_PORT);
   return JSON.parse(execFileSync('hb-sdk', ['dev', 'preview', ...args], { encoding: 'utf8' }));
 }
 
@@ -66,7 +67,18 @@ async function capture(name) {
 try {
   if (!page) throw new Error('未找到 hb-sdk Dev 预览页');
   page.setDefaultTimeout(10000);
-  for (const name of targets) await capture(name);
+  for (const name of targets) {
+    // 调试台在设备切换或热更新时会作废正在生成的截图。重新进入场景再截。
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await capture(name);
+        break;
+      } catch (error) {
+        if (attempt >= 3 || !/PREVIEW_CHANGED|CAPTURE_RESTORE_FAILED/.test(error.stderr ?? '')) throw error;
+        await page.waitForTimeout(1000);
+      }
+    }
+  }
   for (const name of targets) {
     const path = join('docs', 'screenshots', name + '.png');
     await copyFile(output(name), path);

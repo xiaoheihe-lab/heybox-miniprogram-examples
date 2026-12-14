@@ -2,16 +2,13 @@
 import { computed } from 'vue';
 import type { Api } from '../catalog';
 import { summaryFor, referencePrompt } from '../catalog';
-import examples from '../reference-examples.json';
+import { sourceFor } from '../source';
 import { highlightCode } from '../code-highlight';
 import CopyButton from './CopyButton.vue';
 import VersionTags from './VersionTags.vue';
 const props = defineProps<{ item: Api }>();
-const code = computed(
-  () =>
-    (examples as Record<string, string>)[props.item.id] ||
-    'hbSDK.' + props.item.id + (props.item.signature.match(/\([^)]*\)/)?.[0] || '(...)'),
-);
+// 缺少示例时只展示签名，避免把类型声明拼成不可运行的调用。
+const code = computed(() => sourceFor(props.item.id));
 </script>
 <template>
   <div v-if="item.stability === '已弃用'" class="api-reference api-reference-legacy">
@@ -50,9 +47,9 @@ const code = computed(
         label="复制给 Agent"
       />
       <details class="reference-code">
-        <summary>查看 API 与代码</summary>
+        <summary>{{ code ? '查看 API 与代码' : '查看 API 签名' }}</summary>
         <div class="reference-api-id">{{ item.id }}</div>
-        <pre class="code-block"><code v-html="highlightCode(code)"/></pre>
+        <pre class="code-block"><code v-html="highlightCode(code || item.signature)"/></pre>
       </details>
       <a class="text-link" :href="item.docs" target="_blank" rel="noopener noreferrer">阅读官方文档 ↗</a>
     </div>

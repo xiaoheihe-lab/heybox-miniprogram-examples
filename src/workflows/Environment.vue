@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { warnFailure } from '../sdk-errors';
 import { onMounted, ref } from 'vue';
 import { useTask } from './task';
 import { demos } from '../demos';
@@ -16,7 +17,10 @@ const platforms: Record<string, string> = {
 const modes: Record<string, string> = { development: '开发', preview: '预览', production: '正式' };
 async function refresh() {
   const info = await demos['environment.getInfo'].run();
-  const cache = await demos['environment.getInfoSync'].run().catch(() => undefined);
+  const cache = await demos['environment.getInfoSync'].run().catch((error) => {
+    warnFailure('无法读取握手快照', error);
+    return undefined;
+  });
   const viewport = await demos['viewport.getWindowInfo'].run();
   const os = info.operatingSystem.name,
     mode = info.runtime.mode;

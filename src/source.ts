@@ -8,7 +8,7 @@ export function sourceFor(id: string) {
   const end = demoSource.indexOf('// @end', start);
   if (end < 0) return '';
   const block = demoSource.slice(start, end).split('\n').slice(1).join('\n').trim();
-  // Each marked entry contains just the runnable function, including multiline bodies.
+  // 提取整个 run 函数，包括多行函数体。目录中的官方示例仅用于没有本地实现的条目。
   const run = block.match(/^[^:]+:\s*\{\s*run:\s*([\s\S]*?)\s*,?\s*\},?$/)?.[1];
   if (!run) return examples[id] || '';
   return `import hbSDK from '@heybox/hb-sdk';\n\nconst run = ${run.replace(/\n    /g, '\n')};`;

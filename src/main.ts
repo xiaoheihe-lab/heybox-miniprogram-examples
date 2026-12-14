@@ -1,4 +1,5 @@
 import hbSDK, { type MiniProgramPageFactory } from '@heybox/hb-sdk';
+import { errorCode, unsupported, warnFailure } from './sdk-errors';
 import { createApp } from 'vue';
 import Home from './pages/Home.vue';
 import Category from './pages/Category.vue';
@@ -27,8 +28,7 @@ function page(path: Path, params: unknown, nav: PageNavigation) {
   return { element, dispose: () => app.unmount() };
 }
 
-// A host without page-stack support cannot take over the system back button.
-// Keep each view in its own scroll container and use the existing in-page controls.
+// 旧宿主仍处理系统返回。页内返回只移除栈顶，保留下层输入和滚动位置。
 function mountLocalPages(): PageNavigation {
   const stack: { viewport: HTMLElement; dispose: () => void }[] = [];
   function mount(path: Path, params?: { id: string }) {
@@ -71,8 +71,8 @@ async function registerApplicationRoutes() {
   let platform = 'unknown';
   try {
     platform = (await hbSDK.environment.getInfo()).operatingSystem.name;
-  } catch {
-    /* The router will report an unsupported Host if handshake failed. */
+  } catch (error) {
+    warnFailure('平台未知，继续尝试注册页面栈', error);
   }
   const isDesktop = ['windows', 'macos'].includes(platform);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,13 +98,16 @@ async function registerApplicationRoutes() {
       { outlet: root },
     );
   } catch (error) {
-    console.warn('宿主页面栈注册失败，使用页内导航', { platform, error });
+    // 以宿主实际能力为准。重复注册、参数错误和页面挂载异常必须交给启动错误边界。
+    if (!unsupported(errorCode(error))) throw error;
+    warnFailure('宿主不支持页面栈，使用页内导航', error);
     return mountLocalPages();
   }
   if (!homeNavigator) throw new Error('宿主未挂载首页');
   return homeNavigator;
 }
 
+// 首页挂载后再消费分享参数，保留旧版邀请链接，且只允许已注册的场景 ID。
 function handleLaunch(homeNavigator: PageNavigation) {
   try {
     const extra = hbSDK.share.getExtra();
@@ -118,29 +121,30 @@ function handleLaunch(homeNavigator: PageNavigation) {
       if (typeof sharedId === 'string' && scenarios.some(({ id }) => id === sharedId)) {
         void homeNavigator
           .push('/scenario', { id: sharedId })
-          .catch((error) => console.warn('打开分享示例失败', error));
+          .catch((error) => warnFailure('打开分享示例失败', error));
       }
     }
   } catch (error) {
-    console.warn('读取分享入口失败', error);
+    warnFailure('读取分享入口失败', error);
   }
   try {
+    // 订阅立即回放，按启动 ID 去重，同一张卡片再次点击仍可打开。
     let lastCardLaunchId: string | undefined;
     hbSDK.workspaceCards.onLaunchContextChange((context) => {
       if (context?.cardId !== 'wukong-note' || context.launchId === lastCardLaunchId) return;
       lastCardLaunchId = context.launchId;
       void homeNavigator
         .push('/scenario', { id: 'workspace-card' })
-        .catch((error) => console.warn('打开工作区卡片失败', error));
+        .catch((error) => warnFailure('打开工作区卡片失败', error));
     });
-  } catch {
-    /* Other platforms have no card launch context. */
+  } catch (error) {
+    warnFailure('无法订阅工作区卡片入口', error);
   }
 }
 registerApplicationRoutes()
   .then(handleLaunch)
   .catch((error) => {
-    console.error('页面路由初始化失败', error);
+    warnFailure('页面路由初始化失败', error);
     const message = document.createElement('main');
     message.className = 'navigation-error';
     message.textContent = '页面加载失败，请重新打开小程序。';
@@ -156,13 +160,13 @@ async function syncHostTopHeight() {
       document.documentElement.style.setProperty('--host-top-height', `${Math.min(height, 120)}px`);
     }
   } catch (error) {
-    console.warn('读取宿主导航高度失败，使用默认高度', error);
+    warnFailure('读取宿主导航高度失败，使用默认高度', error);
   }
 }
 function syncNavigationBar() {
   hbSDK.viewport
     .setNavigationBarStyle({ foregroundStyle: scheme.matches ? 'light' : 'dark' })
-    .catch(() => {});
+    .catch((error) => warnFailure('无法同步导航栏样式', error));
 }
 scheme.addEventListener?.('change', syncNavigationBar);
 window.addEventListener('resize', syncHostTopHeight);

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UserNotice } from '../sdk-errors';
 import { ref } from 'vue';
 import { useTask } from './task';
 import hbSDK from '@heybox/hb-sdk';
@@ -8,7 +9,7 @@ const { busy, result, show, run } = useTask();
 const filenote = ref('今天记下一个想法。');
 async function save() {
   const value = filenote.value.trim();
-  if (!value) throw new Error('先写一点笔记内容');
+  if (!value) throw new UserNotice('先写一点笔记内容');
   const file = hbSDK.files.sandbox.file('example-note.txt');
   await file.writeText(value);
   const saved = await file.readText();
