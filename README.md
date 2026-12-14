@@ -4,6 +4,20 @@
 
 当前有 13 个场景，覆盖环境、设备反馈、账号、分享、讨论、本地与云端数据、文件、PC 辅助程序、工作区卡片和生命周期。分类页把场景与 8 组开发参考分开；需要权限、服务端、关联内容或真实客户端条件的能力不模拟成功结果。`device.executeProtocol` 和 `commerce.openCheckout` 暂不对普通开发者开放，`reportError` 需要 SDK 0.10.2。
 
+## 界面预览
+
+以下截图来自 hb-sdk Dev。点击图片可查看原图。
+
+| 首页 · 选择场景 | 分类 · 数据与文件 | 实例 · 查看运行环境 |
+| :---: | :---: | :---: |
+| [![首页的快捷体验和场景分类](docs/screenshots/home.png)](docs/screenshots/home.png) | [![数据与文件分类中的云存档、阅读偏好和便签](docs/screenshots/category.png)](docs/screenshots/category.png) | [![设备信息、Agent 任务和展开的 API 列表](docs/screenshots/environment.png)](docs/screenshots/environment.png) |
+
+**桌面端 · 制作邀请卡**
+
+编辑标题和介绍，下方的分享卡片会实时更新。
+
+[![桌面端分享小程序场景，展示邀请卡编辑与预览](docs/screenshots/desktop.png)](docs/screenshots/desktop.png)
+
 ## 本地开发
 
 准备 Node.js、pnpm 和 Go。开发和生产构建都会先交叉编译桌面文字统计助手。在仓库根目录运行以下命令。
