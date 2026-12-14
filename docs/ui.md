@@ -12,7 +12,7 @@
 
 参考[小黑盒组件库](https://www.figma.com/design/HUhaoOrOrXImniEbIV9TDD/%E3%80%902026.3%E3%80%91%E5%B0%8F%E9%BB%91%E7%9B%92%E7%BB%84%E4%BB%B6%E5%BA%93?node-id=62927-8808&m=dev)。优先使用 [基础样式](../src/heybox-official.css) 的颜色、圆角和字体变量及 [图标类](../src/heybox-icons.css)。项目布局写在 [app.css](../src/app.css)。
 
-- 宽度不超过 700px 时使用移动布局。让 `syncHostTopHeight()` 读取宿主高度，标题两侧预留等宽位置，右侧避开宿主胶囊。检查返回按钮点击区、深浅色和 Android 点击反馈，保留键盘焦点样式。
+- 宽度不超过 700px 时使用移动布局。让 `syncHostTopHeight()` 读取宿主高度，标题两侧预留等宽位置，右侧避开宿主胶囊。按 `NavigationBar` 规范，将 20px 返回图标居中放在贴左的 44 × 44px 点击区内，图标框左距为 12px。检查深浅色和 Android 点击反馈，保留键盘焦点样式。
 - 宽屏使用吸顶顶栏和侧栏。布局看可用宽度，路由动效看宿主平台及减少动态效果偏好。窄 PC 窗口也可能使用移动布局。
 - 发布用图标和封面由 [package.json](../package.json) 指向 `assets/`。导航和浏览器图标复用 [icon.png](../assets/icon.png)。首页使用单独压缩的 [home-cover.jpg](../src/assets/home-cover.jpg)，更新[封面原图](../assets/cover.png)时同步检查。
 

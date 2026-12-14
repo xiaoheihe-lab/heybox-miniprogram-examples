@@ -1,6 +1,6 @@
 {
   "name": "heybox-miniprogram-example",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "heybox": {
@@ -103,6 +103,7 @@
     "dev": "npm run build:companion && hb-sdk dev",
     "build:companion": "sh scripts/build-companion.sh",
     "typecheck": "vue-tsc --noEmit",
+    "screenshots": "node scripts/screenshots.mjs",
     "build": "npm run typecheck && npm run build:companion && hb-sdk build",
     "deploy": "hb-sdk remote deploy"
   },

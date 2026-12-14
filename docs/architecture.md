@@ -14,7 +14,9 @@
 
 组件用 [useNavigation](../src/navigation.ts) 获取当前页面注入的导航对象，调用 `nav.push()` 或 `nav.pop()`。同页分类点击通过 `select` 事件交给分页器。桌面和偏好减少动态效果的用户使用 `none` 转场，其余使用 `slide`。
 
-外部入口都在首页注册完成后处理，保留返回首页的路径。
+优先使用 hb-sdk 页面栈。移动端需要客户端达到 1.3.500 且宿主开放页面栈能力。如果 `registerPages` 拒绝注册，入口会用 `mountLocalPages()` 挂载相同的 Vue 页面，保留各页的输入和滚动位置。此时使用页面左上角返回，系统返回仍由宿主处理。各示例依旧调用真实 SDK。
+
+外部入口都在首页挂载完成后处理，保留返回首页的路径。
 
 - **分享**。详情页由 [CopyButton](../src/components/CopyButton.vue) 调用 `share.copyLink`，仅传 `extra: { view: 'scenario', id }`。启动时用 `share.getExtra()` 取值，匹配已注册场景后再跳转。老链接 `view: 'invite'` 进入 `sharing`。未知 ID 留在首页。不要把表单、账号或运行结果塞进链接。
 - **卡片**。监听 `workspaceCards.onLaunchContextChange`，按 `launchId` 去重。`wukong-note` 指向 `workspace-card`，两者分别是卡片和场景的 ID。
