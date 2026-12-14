@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.DS_Store
+.heybox/
+.code-review-graph/
+/companion/runner-windows-x64/
+/companion/runner-macos-arm64/

@@ -1,0 +1,102 @@
+{
+  "name": "heybox-miniprogram-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "heybox": {
+    "miniProgramId": "01a25fb0-f0f1-75ec-b35c-5696f8ade424",
+    "name": "小程序工坊 API 实例",
+    "desc": "展示小黑盒小程序 SDK 的公开能力、调用示例与接入条件。",
+    "category": "tool",
+    "icon": "assets/icon.png",
+    "coverImages": [
+      "assets/cover.png"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "window": {
+      "defaultWidth": 960,
+      "defaultHeight": 720,
+      "minWidth": 360,
+      "minHeight": 600,
+      "resizable": true
+    },
+    "workspaceCards": "./src/workspace-cards.ts",
+    "companions": {
+      "runner": {
+        "displayName": "文字统计助手",
+        "capabilities": ["stdio"],
+        "targets": {
+          "windows-x64": {
+            "source": "companion/runner-windows-x64",
+            "entrypoint": { "kind": "executable", "path": "runner.exe" },
+            "elevation": "none",
+            "args": []
+          },
+          "macos-arm64": {
+            "source": "companion/runner-macos-arm64",
+            "entrypoint": { "kind": "executable", "path": "runner" },
+            "elevation": "none",
+            "args": []
+          }
+        }
+      }
+    },
+    "permissions": {
+      "companion": { "enabled": true },
+      "workspaceCards": { "enabled": true },
+      "user_game_data": {
+        "enabled": true,
+        "resources": {
+          "game.black_myth_wukong.save_files": {
+            "purpose": "展示当前账号的黑神话悟空云存档文件与更新时间"
+          }
+        }
+      },
+      "share": {
+        "enabled": true
+      },
+      "post": {
+        "enabled": true,
+        "read": true,
+        "write": true
+      },
+      "storage": {
+        "enabled": true
+      },
+      "cloud_storage": {
+        "enabled": true
+      },
+      "filesystem": {
+        "enabled": true
+      },
+      "game_library": {
+        "enabled": true
+      },
+      "clipboard": {
+        "enabled": true
+      }
+    },
+    "bindAppIds": [
+      "2358720"
+    ]
+  },
+  "scripts": {
+    "hb-sdk": "hb-sdk",
+    "dev": "npm run build:companion && hb-sdk dev",
+    "build:companion": "sh scripts/build-companion.sh",
+    "build": "npm run build:companion && hb-sdk build",
+    "deploy": "hb-sdk remote deploy"
+  },
+  "dependencies": {
+    "@heybox/hb-sdk": "^0.10.1"
+  },
+  "devDependencies": {
+    "vite": "^8.0.12"
+  }
+}

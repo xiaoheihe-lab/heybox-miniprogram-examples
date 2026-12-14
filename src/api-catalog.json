@@ -1,0 +1,1873 @@
+[
+  {
+    "id": "auth.getAccountState",
+    "summary": "静默读取当前账号的比较标识，用于判断能否恢复缓存的业务会话。",
+    "signature": "getAccountState(): Promise<AccountState>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/auth/getAccountState.html",
+    "compatibility": {
+      "sdk": "0.9.2",
+      "clients": {}
+    },
+    "title": "检查账号状态"
+  },
+  {
+    "id": "auth.login",
+    "summary": "为当前小程序获取一次性短期授权码，由开发者服务端建立用户会话。",
+    "signature": "login(options?: LoginOptions): Promise<LoginResult>",
+    "permissions": [
+      "userInfo"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/auth/login.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "获取登录授权码"
+  },
+  {
+    "id": "environment.getInfo",
+    "summary": "获取当前小程序实例的环境快照，并在必要时自动等待 SDK 握手。",
+    "signature": "getInfo(): Promise<MiniProgramEnvironmentInfo>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/environment/getInfo.html",
+    "compatibility": {
+      "sdk": "0.8.1",
+      "clients": {}
+    },
+    "title": "获取运行环境"
+  },
+  {
+    "id": "environment.getInfoSync",
+    "summary": "同步读取握手完成后缓存的环境快照。",
+    "signature": "getInfoSync(): MiniProgramEnvironmentInfo",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/environment/getInfoSync.html",
+    "compatibility": {
+      "sdk": "0.8.1",
+      "clients": {}
+    },
+    "title": "同步读取运行环境"
+  },
+  {
+    "id": "user.dataPermission.get",
+    "summary": "查询本机许可，不读取个人游戏资料。",
+    "signature": "get(): Promise<DataPermissionSnapshot>",
+    "permissions": [
+      "user_game_data"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/dataPermission/get.html",
+    "compatibility": {
+      "sdk": "0.9.6",
+      "clients": {}
+    },
+    "title": "查看游戏资料许可"
+  },
+  {
+    "id": "user.dataPermission.openSettings",
+    "summary": "打开可信 Host 数据许可管理界面；需要用户点击。",
+    "signature": "openSettings(): Promise<DataPermissionSnapshot>",
+    "permissions": [
+      "user_game_data"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/dataPermission/openSettings.html",
+    "compatibility": {
+      "sdk": "0.9.6",
+      "clients": {}
+    },
+    "title": "管理游戏资料许可"
+  },
+  {
+    "id": "user.dataPermission.request",
+    "summary": "用户点击后请求指定资料许可；范围与用途来自受信声明。",
+    "signature": "request(resource: \"game.steam.save_files\" | \"account.pc_hardware\" | \"game.ark.profile\" | \"game.ark.gacha\" | \"game.black_myth_wukong.save_analysis\" | \"game.black_myth_wukong.save_files\" | \"game.task_bar_hero.save_analysis\" | \"game.task_bar_hero.save_files\" | \"game.phantom_blade_zero.save_analysis\" | \"game.phantom_blade_zero.save_files\" | \"game.elden_ring.save_analysis\" | \"game.elden_ring.save_files\" | \"game.stardew_valley.save_analysis\" | \"game.stardew_valley.save_files\" | \"game.monster_hunter_wilds.save_analysis\" | \"game.monster_hunter_wilds.save_files\" | \"game.duckov.save_analysis\" | \"game.duckov.save_files\" | \"game.stellar_blade.save_analysis\" | \"game.stellar_blade.save_files\" | \"game.split_fiction.save_analysis\" | \"game.split_fiction.save_files\" | \"game.hades_2.save_files\" | \"game.palworld.save_files\" | \"game.hollow_knight.save_files\" | \"game.hollow_knight_silksong.save_files\" | \"game.slay_the_spire.save_files\" | \"game.slay_the_spire_2.save_files\", options?: { signal?: UserGameDataCancellationSignal }): Promise<UserDataPermissionRequestResult>",
+    "permissions": [
+      "user_game_data"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/dataPermission/request.html",
+    "compatibility": {
+      "sdk": "0.9.6",
+      "clients": {}
+    },
+    "title": "申请游戏资料许可"
+  },
+  {
+    "id": "user.dataPermission.revokeSession",
+    "summary": "撤销本次许可；需要用户点击。",
+    "signature": "revokeSession(resource?: \"game.steam.save_files\" | \"account.pc_hardware\" | \"game.ark.profile\" | \"game.ark.gacha\" | \"game.black_myth_wukong.save_analysis\" | \"game.black_myth_wukong.save_files\" | \"game.task_bar_hero.save_analysis\" | \"game.task_bar_hero.save_files\" | \"game.phantom_blade_zero.save_analysis\" | \"game.phantom_blade_zero.save_files\" | \"game.elden_ring.save_analysis\" | \"game.elden_ring.save_files\" | \"game.stardew_valley.save_analysis\" | \"game.stardew_valley.save_files\" | \"game.monster_hunter_wilds.save_analysis\" | \"game.monster_hunter_wilds.save_files\" | \"game.duckov.save_analysis\" | \"game.duckov.save_files\" | \"game.stellar_blade.save_analysis\" | \"game.stellar_blade.save_files\" | \"game.split_fiction.save_analysis\" | \"game.split_fiction.save_files\" | \"game.hades_2.save_files\" | \"game.palworld.save_files\" | \"game.hollow_knight.save_files\" | \"game.hollow_knight_silksong.save_files\" | \"game.slay_the_spire.save_files\" | \"game.slay_the_spire_2.save_files\"): Promise<DataPermissionSnapshot>",
+    "permissions": [
+      "user_game_data"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/dataPermission/revokeSession.html",
+    "compatibility": {
+      "sdk": "0.9.6",
+      "clients": {}
+    },
+    "title": "撤销本次资料许可"
+  },
+  {
+    "id": "user.games.get",
+    "summary": "取得指定游戏的无状态门面。",
+    "signature": "get<TGame extends \"ark\" | \"black_myth_wukong\" | \"task_bar_hero\" | \"phantom_blade_zero\" | \"elden_ring\" | \"stardew_valley\" | \"monster_hunter_wilds\" | \"duckov\" | \"stellar_blade\" | \"split_fiction\" | \"hades_2\" | \"palworld\" | \"hollow_knight\" | \"hollow_knight_silksong\" | \"slay_the_spire\" | \"slay_the_spire_2\">(gameId: TGame): UserGameModule<TGame>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/games/get.html",
+    "compatibility": {
+      "sdk": "0.9.6",
+      "clients": {}
+    },
+    "title": "获取游戏资料入口"
+  },
+  {
+    "id": "user.games.getBySteamAppId",
+    "summary": "取得指定 Steam AppID 的原始云存档模块。",
+    "signature": "getBySteamAppId(appId: string): UserSteamGameModule",
+    "permissions": [
+      "user_game_data"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/games/getBySteamAppId.html",
+    "compatibility": {
+      "sdk": "0.10.1",
+      "clients": {}
+    },
+    "title": "获取 Steam 游戏云存档入口"
+  },
+  {
+    "id": "user.games.getOverview",
+    "summary": "读取声明范围内已开放资源的游戏资料概览。",
+    "signature": "getOverview(options?: UserGamesOverviewOptions): Promise<ReadResult<GameOverview[]>>",
+    "permissions": [
+      "user_game_data"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/games/getOverview.html",
+    "compatibility": {
+      "sdk": "0.9.6",
+      "clients": {}
+    },
+    "title": "查看游戏资料概览"
+  },
+  {
+    "id": "user.getFollowStatus",
+    "summary": "查询当前账号与当前小程序作者的关注关系。",
+    "signature": "getFollowStatus(): Promise<AuthorFollowStatus>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/getFollowStatus.html",
+    "compatibility": {
+      "sdk": "0.9.5",
+      "clients": {}
+    },
+    "title": "查看作者关注状态"
+  },
+  {
+    "id": "user.getGameList",
+    "summary": "获取当前用户所选平台的游戏库；省略 platform 时查询 Steam。",
+    "signature": "getGameList(options?: GetGameListOptions<\"steam\">): Promise<GetGameListResult>",
+    "permissions": [
+      "game_library"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/getGameList.html",
+    "compatibility": {
+      "sdk": "0.10.1",
+      "clients": {}
+    },
+    "title": "获取平台游戏库"
+  },
+  {
+    "id": "user.getInfo",
+    "summary": "获取当前黑盒 APP 登录态、授权状态和已获准披露的资料。",
+    "signature": "getInfo(): Promise<MiniProgramUserInfoResult>",
+    "permissions": [
+      "userInfo"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/getInfo.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "获取用户资料"
+  },
+  {
+    "id": "user.getPcHardwareInfo",
+    "summary": "读取当前小黑盒账号已保存的 PC 硬件档案。",
+    "signature": "getPcHardwareInfo(): Promise<PcHardwareInfo>",
+    "permissions": [
+      "user_game_data"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/getPcHardwareInfo.html",
+    "compatibility": {
+      "sdk": "0.10.0",
+      "clients": {}
+    },
+    "title": "查看 PC 硬件档案"
+  },
+  {
+    "id": "user.getSteamGameList",
+    "summary": "仅获取 Steam 游戏库，保留原参数、返回结构、账号选择和缓存；不接受 platform，不增加授权弹窗。",
+    "signature": "getSteamGameList(options?: GetSteamGameListOptions): Promise<GetSteamGameListResult>",
+    "permissions": [
+      "steamLibrary"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "已弃用",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/getSteamGameList.html",
+    "compatibility": {
+      "sdk": "0.5.0",
+      "clients": {}
+    },
+    "title": "获取 Steam 游戏库"
+  },
+  {
+    "id": "user.requestFollowAuthor",
+    "summary": "引导关注当前小程序作者；必须在点击事件中直接调用。",
+    "signature": "requestFollowAuthor(): Promise<AuthorFollowStatus>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/requestFollowAuthor.html",
+    "compatibility": {
+      "sdk": "0.9.5",
+      "clients": {}
+    },
+    "title": "引导关注小程序作者"
+  },
+  {
+    "id": "user.revokeAuthorization",
+    "summary": "撤销当前用户授予本小程序的授权；必须由可信用户操作触发。",
+    "signature": "revokeAuthorization(): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/revokeAuthorization.html",
+    "compatibility": {
+      "sdk": "0.7.0",
+      "clients": {}
+    },
+    "title": "撤销小程序授权"
+  },
+  {
+    "id": "user.showAppreciation",
+    "summary": "赞赏：打开当前小程序配置的开发者赞赏码半弹窗。",
+    "signature": "showAppreciation(): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/user/showAppreciation.html",
+    "compatibility": {
+      "sdk": "0.9.6",
+      "clients": {}
+    },
+    "title": "打开开发者赞赏"
+  },
+  {
+    "id": "share.copyLink",
+    "summary": "复制当前小程序的通用分享链接，并返回该链接。",
+    "signature": "copyLink(options?: MiniProgramCopyLinkOptions): Promise<string>",
+    "permissions": [
+      "share"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/share/copyLink.html",
+    "compatibility": {
+      "sdk": "0.7.4",
+      "clients": {}
+    },
+    "title": "复制小程序分享链接"
+  },
+  {
+    "id": "share.getExtra",
+    "summary": "同步获取小程序启动时携带的分享扩展数据；没有有效数据时返回 `undefined`。",
+    "signature": "getExtra(): MiniProgramShareExtraValue | undefined",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/share/getExtra.html",
+    "compatibility": {
+      "sdk": "0.7.4",
+      "clients": {}
+    },
+    "title": "读取分享携带的数据"
+  },
+  {
+    "id": "share.screenshot",
+    "summary": "截图并唤起分享。",
+    "signature": "screenshot(options?: MiniProgramScreenshotOptions): Promise<unknown>",
+    "permissions": [
+      "share"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/share/screenshot.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "截图并分享"
+  },
+  {
+    "id": "share.screenshotElement",
+    "summary": "按 DOM 元素所在的矩形区域截图并唤起分享。",
+    "signature": "screenshotElement(options: MiniProgramScreenshotElementOptions): Promise<unknown>",
+    "permissions": [
+      "share"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/share/screenshotElement.html",
+    "compatibility": {
+      "sdk": "0.9.6",
+      "clients": {}
+    },
+    "title": "分享页面指定区域"
+  },
+  {
+    "id": "share.showShareMenu",
+    "summary": "展示以当前小程序通用分享页为落地页的基础分享面板。",
+    "signature": "showShareMenu(options: MiniProgramShowShareMenuOptions): Promise<unknown>",
+    "permissions": [
+      "share"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/share/showShareMenu.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "打开小程序分享面板"
+  },
+  {
+    "id": "viewport.getWindowInfo",
+    "summary": "获取当前小程序窗口信息。",
+    "signature": "getWindowInfo(): Promise<MiniProgramWindowInfoResult>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/viewport/getWindowInfo.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "获取窗口信息"
+  },
+  {
+    "id": "viewport.setDisplay",
+    "summary": "设置当前小程序的窗口方向和全屏状态。",
+    "signature": "setDisplay(options: SetDisplayPayload): Promise<SetDisplayResult>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/viewport/setDisplay.html",
+    "compatibility": {
+      "sdk": "0.8.3",
+      "clients": {
+        "android": "1.3.396",
+        "ios": "1.3.396",
+        "ohos": "1.3.396"
+      }
+    },
+    "title": "设置屏幕方向与全屏"
+  },
+  {
+    "id": "viewport.setNavigationBarStyle",
+    "summary": "设置导航栏关闭按钮与状态栏图标/文字的前景样式。",
+    "signature": "setNavigationBarStyle(options: MiniProgramSetNavigationBarStyleOptions): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/viewport/setNavigationBarStyle.html",
+    "compatibility": {
+      "sdk": "0.4.0",
+      "clients": {}
+    },
+    "title": "设置导航栏样式"
+  },
+  {
+    "id": "storage.getStorage",
+    "summary": "读取当前小程序隔离 Storage 中的值。",
+    "signature": "getStorage<T = unknown>(options: GetStoragePayload): Promise<GetStorageResult<T>>",
+    "permissions": [
+      "storage"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/storage/getStorage.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "读取本地数据"
+  },
+  {
+    "id": "storage.setStorage",
+    "summary": "将 JSON 数据持久化到当前小程序隔离 Storage 的一个 key。",
+    "signature": "setStorage(options: SetStoragePayload): Promise<void>",
+    "permissions": [
+      "storage"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/storage/setStorage.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "保存本地数据"
+  },
+  {
+    "id": "files.sandbox.directory",
+    "summary": "按规范相对路径派生目录代理。",
+    "signature": "directory(relativePath: string): DirectoryHandle",
+    "permissions": [
+      "filesystem"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/files/sandbox/directory.html",
+    "compatibility": {
+      "sdk": "0.8.0",
+      "clients": {
+        "android": "1.3.396",
+        "ios": "1.3.396"
+      }
+    },
+    "title": "定位沙盒目录"
+  },
+  {
+    "id": "files.sandbox.file",
+    "summary": "按规范相对路径派生文件代理。",
+    "signature": "file(relativePath: string): FileHandle",
+    "permissions": [
+      "filesystem"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/files/sandbox/file.html",
+    "compatibility": {
+      "sdk": "0.8.0",
+      "clients": {
+        "android": "1.3.396",
+        "ios": "1.3.396"
+      }
+    },
+    "title": "定位沙盒文件"
+  },
+  {
+    "id": "files.pickDirectory",
+    "summary": "让用户选择目录并返回当前 session 的授权代理。",
+    "signature": "pickDirectory(options?: PickDirectoryOptions): Promise<DirectoryHandle>",
+    "permissions": [
+      "filesystem"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/files/pickDirectory.html",
+    "compatibility": {
+      "sdk": "0.8.0",
+      "clients": {
+        "android": "1.3.396",
+        "ios": "1.3.396"
+      }
+    },
+    "title": "选择设备目录"
+  },
+  {
+    "id": "files.pickFiles",
+    "summary": "让用户选择一个或多个文件并返回当前 session 的授权代理。",
+    "signature": "pickFiles(options?: PickFilesOptions): Promise<FileHandle[]>",
+    "permissions": [
+      "filesystem"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/files/pickFiles.html",
+    "compatibility": {
+      "sdk": "0.8.0",
+      "clients": {
+        "android": "1.3.396",
+        "ios": "1.3.396"
+      }
+    },
+    "title": "选择设备文件"
+  },
+  {
+    "id": "files.saveFile",
+    "summary": "让用户选择一个精确的文件保存目标。",
+    "signature": "saveFile(options: SaveFileOptions): Promise<FileHandle>",
+    "permissions": [
+      "filesystem"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/files/saveFile.html",
+    "compatibility": {
+      "sdk": "0.8.0",
+      "clients": {
+        "android": "1.3.396",
+        "ios": "1.3.396"
+      }
+    },
+    "title": "选择文件保存位置"
+  },
+  {
+    "id": "media.pick",
+    "summary": "打开系统图库或相机并返回用户确认的媒体文件。",
+    "signature": "pick(options?: PickMediaOptions): Promise<readonly MediaItem[]>",
+    "permissions": [
+      "media"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/media/pick.html",
+    "compatibility": {
+      "sdk": "0.9.3",
+      "clients": {
+        "android": "1.3.398",
+        "ios": "1.3.398",
+        "ohos": "1.3.396"
+      }
+    },
+    "title": "选择照片或拍照"
+  },
+  {
+    "id": "network.download",
+    "summary": "将 GET 响应流式写入受控 File/Directory target。",
+    "signature": "download(options: DownloadOptions): Promise<FileHandle>",
+    "permissions": [
+      "network",
+      "filesystem"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/network/download.html",
+    "compatibility": {
+      "sdk": "0.8.0",
+      "clients": {
+        "android": "1.3.396",
+        "ios": "1.3.396"
+      }
+    },
+    "title": "下载文件"
+  },
+  {
+    "id": "network.request",
+    "summary": "发起网络请求。",
+    "signature": "request<T = unknown>(config: MiniProgramNetworkRequestConfig): Promise<MiniProgramNetworkResponse<T>>",
+    "permissions": [
+      "network"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/network/request.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "发起网络请求"
+  },
+  {
+    "id": "network.upload",
+    "summary": "将受控文件直接流式上传至开发者指定的 URL。",
+    "signature": "upload<T = unknown>(options: UploadOptions): Promise<UploadResponse<T>>",
+    "permissions": [
+      "network",
+      "filesystem"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/network/upload.html",
+    "compatibility": {
+      "sdk": "0.9.1",
+      "clients": {}
+    },
+    "title": "上传文件"
+  },
+  {
+    "id": "ui.hideLoading",
+    "summary": "隐藏当前全局 Loading。",
+    "signature": "hideLoading(): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/ui/hideLoading.html",
+    "compatibility": {
+      "sdk": "0.4.4",
+      "clients": {}
+    },
+    "title": "关闭加载提示"
+  },
+  {
+    "id": "ui.showLoading",
+    "summary": "展示或更新全局 Loading。",
+    "signature": "showLoading(options?: ShowLoadingPayload): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/ui/showLoading.html",
+    "compatibility": {
+      "sdk": "0.4.4",
+      "clients": {}
+    },
+    "title": "显示加载提示"
+  },
+  {
+    "id": "ui.showToast",
+    "summary": "展示短暂的 Toast 反馈。",
+    "signature": "showToast(options: ShowToastPayload): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/ui/showToast.html",
+    "compatibility": {
+      "sdk": "0.4.4",
+      "clients": {}
+    },
+    "title": "显示轻提示"
+  },
+  {
+    "id": "device.executeProtocol",
+    "summary": "客户端协议投递的预留接口，暂不对外开放。",
+    "signature": "executeProtocol(protocol: ExecuteProtocolInput): Promise<void>",
+    "permissions": [
+      "appProtocol"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/device/executeProtocol.html",
+    "compatibility": {
+      "sdk": "0.9.1",
+      "clients": {}
+    },
+    "title": "投递客户端协议"
+  },
+  {
+    "id": "device.setClipboard",
+    "summary": "将调用方提供的纯文本写入 Host 的系统剪贴板。",
+    "signature": "setClipboard(options: SetClipboardPayload): Promise<void>",
+    "permissions": [
+      "clipboard"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/device/setClipboard.html",
+    "compatibility": {
+      "sdk": "0.4.4",
+      "clients": {}
+    },
+    "title": "复制文本到剪贴板"
+  },
+  {
+    "id": "device.vibrate",
+    "summary": "请求 Host 调度一次触觉震动反馈。",
+    "signature": "vibrate(options?: VibratePayload): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/device/vibrate.html",
+    "compatibility": {
+      "sdk": "0.4.4",
+      "clients": {}
+    },
+    "title": "触发震动反馈"
+  },
+  {
+    "id": "navigation.close",
+    "summary": "请求宿主关闭当前小程序容器。",
+    "signature": "close(): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/navigation/close.html",
+    "compatibility": {
+      "sdk": "0.4.4",
+      "clients": {}
+    },
+    "title": "关闭小程序"
+  },
+  {
+    "id": "navigation.openAppPage",
+    "summary": "请求宿主打开受 SDK 白名单约束的黑盒 App 页面或公开小程序。",
+    "signature": "openAppPage(options: OpenAppPageOptions): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/navigation/openAppPage.html",
+    "compatibility": {
+      "sdk": "0.5.2",
+      "clients": {}
+    },
+    "title": "打开小黑盒页面"
+  },
+  {
+    "id": "navigation.registerPages",
+    "summary": "注册当前小程序的嵌套路由，初始页挂载且宿主接管成功后完成。",
+    "signature": "registerPages(routes: MiniProgramRouteTable, options?: MiniProgramRouteRegistrationOptions): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/navigation/registerPages.html",
+    "compatibility": {
+      "sdk": "0.10.1",
+      "clients": {
+        "android": "1.3.500",
+        "ios": "1.3.500",
+        "ohos": "1.3.500"
+      }
+    },
+    "title": "注册小程序页面"
+  },
+  {
+    "id": "navigation.reload",
+    "summary": "请求宿主重载当前小程序容器。",
+    "signature": "reload(): Promise<void>",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/navigation/reload.html",
+    "compatibility": {
+      "sdk": "0.4.4",
+      "clients": {}
+    },
+    "title": "重新加载小程序"
+  },
+  {
+    "id": "commerce.openCheckout",
+    "summary": "请求宿主展示第三方支付提示，并在用户确认后打开商家支付页。",
+    "signature": "openCheckout(options: OpenCheckoutOptions): Promise<void>",
+    "permissions": [
+      "external_checkout"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/commerce/openCheckout.html",
+    "compatibility": {
+      "sdk": "0.10.2",
+      "clients": {}
+    },
+    "title": "打开商家支付页"
+  },
+  {
+    "id": "cloud.leaderboard.deleteCurrentUserEntry",
+    "summary": "删除当前登录用户在指定排行榜中的记录。",
+    "signature": "deleteCurrentUserEntry(options?: DeleteCurrentUserLeaderboardEntryPayload): Promise<DeleteCurrentUserLeaderboardEntryResult>",
+    "permissions": [
+      "leaderboard"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/leaderboard/deleteCurrentUserEntry.html",
+    "compatibility": {
+      "sdk": "0.5.11",
+      "clients": {}
+    },
+    "title": "删除我的排行榜记录"
+  },
+  {
+    "id": "cloud.leaderboard.getCurrentUserEntry",
+    "summary": "读取当前登录用户在指定排行榜中的记录。",
+    "signature": "getCurrentUserEntry(options?: GetCurrentUserLeaderboardEntryPayload): Promise<GetCurrentUserLeaderboardEntryResult>",
+    "permissions": [
+      "leaderboard"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/leaderboard/getCurrentUserEntry.html",
+    "compatibility": {
+      "sdk": "0.5.11",
+      "clients": {}
+    },
+    "title": "查看我的排行榜记录"
+  },
+  {
+    "id": "cloud.leaderboard.getInfo",
+    "summary": "读取指定排行榜创建时确定的排序与展示配置。",
+    "signature": "getInfo(options?: GetLeaderboardInfoPayload): Promise<GetLeaderboardInfoResult>",
+    "permissions": [
+      "leaderboard"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/leaderboard/getInfo.html",
+    "compatibility": {
+      "sdk": "0.5.11",
+      "clients": {}
+    },
+    "title": "查看排行榜配置"
+  },
+  {
+    "id": "cloud.leaderboard.getList",
+    "summary": "按服务端排名顺序读取排行榜的一页记录。",
+    "signature": "getList(options?: GetLeaderboardListPayload): Promise<GetLeaderboardListResult>",
+    "permissions": [
+      "leaderboard"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/leaderboard/getList.html",
+    "compatibility": {
+      "sdk": "0.5.11",
+      "clients": {}
+    },
+    "title": "查看排行榜"
+  },
+  {
+    "id": "cloud.leaderboard.submit",
+    "summary": "为当前登录用户创建记录，或仅在分数更优时更新已有记录。",
+    "signature": "submit(options: SubmitLeaderboardEntryPayload): Promise<LeaderboardEntry>",
+    "permissions": [
+      "leaderboard"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/leaderboard/submit.html",
+    "compatibility": {
+      "sdk": "0.5.11",
+      "clients": {}
+    },
+    "title": "提交排行榜成绩"
+  },
+  {
+    "id": "cloud.rooms.create",
+    "summary": "创建并加入房间。",
+    "signature": "create<A extends RoomActions>(options: { definition: RoomDefinition<A>; visibility?: \"invite\" | \"public\" }): Promise<CloudRoom<A>>",
+    "permissions": [
+      "cloud_rooms"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/rooms/create.html",
+    "compatibility": {
+      "sdk": "0.10.0",
+      "clients": {}
+    },
+    "title": "创建房间"
+  },
+  {
+    "id": "cloud.rooms.join",
+    "summary": "加入同一房间协议的房间。",
+    "signature": "join<A extends RoomActions>(options: { code: string; definition: RoomDefinition<A> }): Promise<CloudRoom<A>>",
+    "permissions": [
+      "cloud_rooms"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/rooms/join.html",
+    "compatibility": {
+      "sdk": "0.10.0",
+      "clients": {}
+    },
+    "title": "加入房间"
+  },
+  {
+    "id": "cloud.rooms.list",
+    "summary": "分页发现同一房间协议的公开房间。",
+    "signature": "list(options: { cursor?: string; definition: RoomDefinition }): Promise<RoomDirectoryPage>",
+    "permissions": [
+      "cloud_rooms"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/rooms/list.html",
+    "compatibility": {
+      "sdk": "0.10.0",
+      "clients": {}
+    },
+    "title": "发现公开房间"
+  },
+  {
+    "id": "cloud.storage.getKeys",
+    "summary": "返回当前用户在当前小程序下全部 key，不暴露数量、配额和内部版本。",
+    "signature": "getKeys(): Promise<string[]>",
+    "permissions": [
+      "cloud_storage"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/storage/getKeys.html",
+    "compatibility": {
+      "sdk": "0.9.2",
+      "clients": {}
+    },
+    "title": "查看云端数据键"
+  },
+  {
+    "id": "cloud.storage.getStorage",
+    "summary": "读取原始字符串，不存在返回 `undefined`，空字符串正常返回。key 仅支持 1–128 位字母、数字、下划线和连字符。",
+    "signature": "getStorage(key: string): Promise<string | undefined>",
+    "permissions": [
+      "cloud_storage"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/storage/getStorage.html",
+    "compatibility": {
+      "sdk": "0.9.2",
+      "clients": {}
+    },
+    "title": "读取云端数据"
+  },
+  {
+    "id": "cloud.storage.removeItem",
+    "summary": "删除整个键值记录；不存在也视为成功，与同 key 的写入保持调用顺序。",
+    "signature": "removeItem(key: string): Promise<void>",
+    "permissions": [
+      "cloud_storage"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/storage/removeItem.html",
+    "compatibility": {
+      "sdk": "0.9.2",
+      "clients": {}
+    },
+    "title": "删除云端数据"
+  },
+  {
+    "id": "cloud.storage.setStorage",
+    "summary": "写入最多 16KB 的 UTF-8 字符串。同 key 的短时间连续写入可能合并，仅提交最终值； 合并调用的 Promise 在最终值获远端确认后一起完成，不保证每个中间值都被保存。 不同 key 独立提交，同 key 的写入与删除保持调用顺序，不跨删除合并写入。 冲突返回 `VERSION_CONFLICT`。失败时拒绝同 key 已排队操作，需重新读取，不自动覆盖重试。",
+    "signature": "setStorage(key: string, value: string): Promise<void>",
+    "permissions": [
+      "cloud_storage"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/cloud/storage/setStorage.html",
+    "compatibility": {
+      "sdk": "0.9.2",
+      "clients": {}
+    },
+    "title": "保存云端数据"
+  },
+  {
+    "id": "post.comments.delete",
+    "summary": "按社区权限删除指定评论；应使用关联帖列表返回的 ID，Runtime 不额外校验评论归属。 需要声明 `post.write: true`。",
+    "signature": "delete(commentId: string): Promise<void>",
+    "permissions": [
+      "post"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/post/comments/delete.html",
+    "compatibility": {
+      "sdk": "0.9.9",
+      "clients": {}
+    },
+    "title": "删除评论"
+  },
+  {
+    "id": "post.comments.list",
+    "summary": "分页读取评论；指定 rootCommentId 时读取回复，排序沿用社区默认规则。 需要声明 `post.read: true`。",
+    "signature": "list(options?: PostCommentListOptions): Promise<PostCommentPage>",
+    "permissions": [
+      "post"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/post/comments/list.html",
+    "compatibility": {
+      "sdk": "0.9.9",
+      "clients": {}
+    },
+    "title": "查看评论与回复"
+  },
+  {
+    "id": "post.comments.openEditor",
+    "summary": "打开社区原生评论编辑器，指定 replyToCommentId 时回复该评论；回复子评论还需提供 rootCommentId，不单独校验归属。协议投递后完成调用，发布成功通过 onChange 通知。 需要声明 `post.write: true`。鸿蒙移动宿主已接入原生评论编辑器，最低客户端版本尚待确认。",
+    "signature": "openEditor(options?: PostCommentEditorOptions): Promise<void>",
+    "permissions": [
+      "post"
+    ],
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/post/comments/openEditor.html",
+    "compatibility": {
+      "sdk": "0.9.9",
+      "clients": {
+        "android": "1.3.402"
+      }
+    },
+    "title": "发表评论或回复"
+  },
+  {
+    "id": "post.comments.setLiked",
+    "summary": "向社区提交评论点赞或取消互动操作；应使用关联帖列表返回的 ID，归属不额外校验，重复操作由社区返回结果。 需要声明 `post.write: true`。",
+    "signature": "setLiked(options: { commentId: string; liked: boolean }): Promise<void>",
+    "permissions": [
+      "post"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/post/comments/setLiked.html",
+    "compatibility": {
+      "sdk": "0.9.9",
+      "clients": {}
+    },
+    "title": "点赞或取消点赞评论"
+  },
+  {
+    "id": "post.get",
+    "summary": "读取关联图文帖的正文、图片、作者、统计和当前用户状态；不支持视频帖。 需要声明 `post.read: true`。",
+    "signature": "get(): Promise<LinkedPost>",
+    "permissions": [
+      "post"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/post/get.html",
+    "compatibility": {
+      "sdk": "0.9.9",
+      "clients": {}
+    },
+    "title": "查看关联帖子"
+  },
+  {
+    "id": "post.onChange",
+    "summary": "注册刷新通知，Runtime 共享轮询并在帖子或小程序内评论写版本变化时通知。 需要声明 `post.read: true`。",
+    "signature": "onChange(listener: (event: PostChangeEvent) => void): Promise<() => void>",
+    "permissions": [
+      "post"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/post/onChange.html",
+    "compatibility": {
+      "sdk": "0.9.9",
+      "clients": {}
+    },
+    "title": "监听帖子更新"
+  },
+  {
+    "id": "post.setFavorited",
+    "summary": "向社区提交帖子收藏或取消操作，重复操作由社区返回结果。 需要声明 `post.write: true`。",
+    "signature": "setFavorited(favorited: boolean): Promise<void>",
+    "permissions": [
+      "post"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/post/setFavorited.html",
+    "compatibility": {
+      "sdk": "0.9.9",
+      "clients": {}
+    },
+    "title": "收藏或取消收藏帖子"
+  },
+  {
+    "id": "post.setLiked",
+    "summary": "向社区提交帖子点赞或取消操作，重复操作由社区返回结果。 需要声明 `post.write: true`。",
+    "signature": "setLiked(liked: boolean): Promise<void>",
+    "permissions": [
+      "post"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "experimental",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/post/setLiked.html",
+    "compatibility": {
+      "sdk": "0.9.9",
+      "clients": {}
+    },
+    "title": "点赞或取消点赞帖子"
+  },
+  {
+    "id": "gameSaves.getLatestStructuredData",
+    "summary": "读取当前 Steam 账号最新已有的完整结构化业务数据，不对应某个存档批次或 ZIP。",
+    "signature": "getLatestStructuredData(gameId: string): Promise<GameSaveStructuredData>",
+    "permissions": [
+      "gameSaves"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "已弃用",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/gameSaves/getLatestStructuredData.html",
+    "compatibility": {
+      "sdk": "0.9.4",
+      "clients": {}
+    },
+    "title": "读取最新结构化存档"
+  },
+  {
+    "id": "gameSaves.list",
+    "summary": "查询指定 Steam 游戏的新版云同步存档；没有存档时返回空数组。",
+    "signature": "list(gameId: string): Promise<GameSaveInfo[]>",
+    "permissions": [
+      "gameSaves"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "已弃用",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/gameSaves/list.html",
+    "compatibility": {
+      "sdk": "0.9.4",
+      "clients": {}
+    },
+    "title": "查看 Steam 云存档"
+  },
+  {
+    "id": "gameSaves.sync",
+    "summary": "同步当前绑定 Steam 账号的最新存档并等待成功；无需先调用 list。失败会抛出业务错误，最多等待 5 分钟。",
+    "signature": "sync(gameId: string, options?: GameSavesSyncOptions): Promise<void>",
+    "permissions": [
+      "gameSaves"
+    ],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "已弃用",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/gameSaves/sync.html",
+    "compatibility": {
+      "sdk": "0.9.4",
+      "clients": {}
+    },
+    "title": "同步 Steam 云存档"
+  },
+  {
+    "id": "companion.cancelPreparation",
+    "summary": "取消指定 alias 的在途准备；已进入原子提交时最终提交结果优先于取消意图。",
+    "signature": "cancelPreparation(alias: string): Promise<void>",
+    "permissions": [
+      "companion"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/companion/cancelPreparation.html",
+    "compatibility": {
+      "sdk": "0.8.1",
+      "clients": {}
+    },
+    "title": "取消 Companion 准备"
+  },
+  {
+    "id": "companion.getActiveSession",
+    "summary": "取得指定 alias 当前活动 Session 的控制权。",
+    "signature": "getActiveSession(alias: string): Promise<CompanionSession | undefined>",
+    "permissions": [
+      "companion"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/companion/getActiveSession.html",
+    "compatibility": {
+      "sdk": "0.8.1",
+      "clients": {}
+    },
+    "title": "获取 Companion 会话"
+  },
+  {
+    "id": "companion.getInfo",
+    "summary": "读取指定 alias 在当前版本与当前平台上的 Companion 描述快照。",
+    "signature": "getInfo(alias: string): Promise<CompanionInfo>",
+    "permissions": [
+      "companion"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/companion/getInfo.html",
+    "compatibility": {
+      "sdk": "0.8.1",
+      "clients": {}
+    },
+    "title": "查看 Companion 信息"
+  },
+  {
+    "id": "companion.getPreparationStatus",
+    "summary": "查询指定 alias 的准备状态；页面 reload 后可据此重新加入在途准备。",
+    "signature": "getPreparationStatus(alias: string): Promise<CompanionPreparationStatus>",
+    "permissions": [
+      "companion"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/companion/getPreparationStatus.html",
+    "compatibility": {
+      "sdk": "0.8.1",
+      "clients": {}
+    },
+    "title": "查看 Companion 准备进度"
+  },
+  {
+    "id": "companion.launch",
+    "summary": "启动指定 alias 的 Companion，或取得已经活动的同 alias Session。",
+    "signature": "launch(alias: string): Promise<CompanionSession>",
+    "permissions": [
+      "companion"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/companion/launch.html",
+    "compatibility": {
+      "sdk": "0.8.1",
+      "clients": {}
+    },
+    "title": "启动 Companion"
+  },
+  {
+    "id": "companion.prepare",
+    "summary": "准备指定 alias 的 Companion 产物，并可观察进度或请求取消。",
+    "signature": "prepare(alias: string, options?: CompanionPrepareOptions): Promise<CompanionInfo>",
+    "permissions": [
+      "companion"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/companion/prepare.html",
+    "compatibility": {
+      "sdk": "0.8.1",
+      "clients": {}
+    },
+    "title": "准备 Companion"
+  },
+  {
+    "id": "workspaceCards.getLaunchContext",
+    "summary": "读取最近一次卡片启动上下文；普通启动或账号变化后为空。",
+    "signature": "getLaunchContext(): WorkspaceCardLaunchContext | null",
+    "permissions": [],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/workspaceCards/getLaunchContext.html",
+    "compatibility": {
+      "sdk": "0.9.1",
+      "clients": {}
+    },
+    "title": "读取卡片启动信息"
+  },
+  {
+    "id": "workspaceCards.getStatus",
+    "summary": "查询指定卡片在当前游戏工作区的状态。返回 `added`、`not_added` 或 `unavailable`。 当前工作区或卡片无法确定时返回 `unavailable`。",
+    "signature": "getStatus(cardId: string): Promise<WorkspaceCardStatus>",
+    "permissions": [
+      "workspaceCards"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/workspaceCards/getStatus.html",
+    "compatibility": {
+      "sdk": "0.10.0",
+      "clients": {}
+    },
+    "title": "查看工作区卡片状态"
+  },
+  {
+    "id": "workspaceCards.onLaunchContextChange",
+    "summary": "立即回放当前上下文，并订阅后续变化。按 launchId 去重业务启动。",
+    "signature": "onLaunchContextChange(listener: (context: WorkspaceCardLaunchContext | null) => void): () => void",
+    "permissions": [],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/workspaceCards/onLaunchContextChange.html",
+    "compatibility": {
+      "sdk": "0.9.1",
+      "clients": {}
+    },
+    "title": "监听卡片启动信息变化"
+  },
+  {
+    "id": "workspaceCards.requestAdd",
+    "summary": "请求用户确认将指定卡片添加到当前游戏工作区。",
+    "signature": "requestAdd(cardId: string): Promise<WorkspaceCardAddResult>",
+    "permissions": [
+      "workspaceCards"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/workspaceCards/requestAdd.html",
+    "compatibility": {
+      "sdk": "0.10.0",
+      "clients": {}
+    },
+    "title": "添加卡片到游戏工作区"
+  },
+  {
+    "id": "workspaceCards.requestRefresh",
+    "summary": "合并刷新当前小程序活动 Controller，返回进入调度的实例数。",
+    "signature": "requestRefresh(options?: WorkspaceCardsRefreshOptions): Promise<{ scheduled: number }>",
+    "permissions": [
+      "workspaceCards"
+    ],
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/workspaceCards/requestRefresh.html",
+    "compatibility": {
+      "sdk": "0.9.1",
+      "clients": {}
+    },
+    "title": "刷新工作区卡片"
+  },
+  {
+    "id": "getHandshakeState",
+    "summary": "获取默认 SDK 实例的当前握手状态。",
+    "signature": "",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/lifecycle/getHandshakeState.html",
+    "compatibility": {
+      "sdk": "0.7.0",
+      "clients": {}
+    },
+    "title": "查看 SDK 连接状态"
+  },
+  {
+    "id": "off",
+    "summary": "移除默认 SDK 实例的事件监听。",
+    "signature": "",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/lifecycle/off.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "取消 SDK 事件监听"
+  },
+  {
+    "id": "on",
+    "summary": "注册默认 SDK 实例的事件监听。",
+    "signature": "",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/lifecycle/on.html",
+    "compatibility": {
+      "sdk": "0.3.1",
+      "clients": {}
+    },
+    "title": "监听 SDK 事件"
+  },
+  {
+    "id": "onHandshakeStateChange",
+    "summary": "订阅默认 SDK 实例的握手状态，并立即接收当前状态。",
+    "signature": "",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/lifecycle/onHandshakeStateChange.html",
+    "compatibility": {
+      "sdk": "0.7.0",
+      "clients": {}
+    },
+    "title": "监听 SDK 连接状态"
+  },
+  {
+    "id": "reportError",
+    "summary": "主动上报一条小程序运行时异常（`source: 'manual'`），用于承接 Vue `errorHandler` 或 React `ErrorBoundary` 等框架级异常捕获。",
+    "signature": "",
+    "permissions": [],
+    "platforms": [
+      "android",
+      "ios",
+      "ohos",
+      "windows",
+      "macos"
+    ],
+    "stability": "稳定",
+    "docs": "https://docs.xiaoheihe.cn/hb_sdk/reference/sdk/lifecycle/reportError.html",
+    "compatibility": {
+      "sdk": "0.10.2",
+      "clients": {}
+    },
+    "title": "上报运行异常"
+  }
+]
