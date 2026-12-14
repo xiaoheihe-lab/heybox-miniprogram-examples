@@ -16,7 +16,7 @@
 
 编辑标题和介绍，下方的分享卡片会实时更新。
 
-[![桌面端分享小程序场景，展示邀请卡编辑与预览](docs/screenshots/desktop.png)](docs/screenshots/desktop.png)
+[![桌面端完整窗口，包含标题栏、侧边导航和邀请卡实时预览](docs/screenshots/desktop-window.png)](docs/screenshots/desktop-window.png)
 
 ## 本地开发
 
