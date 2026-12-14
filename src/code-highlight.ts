@@ -1,30 +1,68 @@
-import { escapeHtml } from './html.js';
+import { escapeHtml } from './html';
 
 const keywords = new Set([
-  'as', 'async', 'await', 'break', 'case', 'catch', 'class', 'const', 'continue',
-  'default', 'delete', 'do', 'else', 'export', 'extends', 'finally', 'for',
-  'from', 'function', 'if', 'import', 'in', 'instanceof', 'interface', 'let',
-  'new', 'of', 'return', 'switch', 'throw', 'try', 'type', 'typeof', 'var',
-  'void', 'while', 'yield',
+  'as',
+  'async',
+  'await',
+  'break',
+  'case',
+  'catch',
+  'class',
+  'const',
+  'continue',
+  'default',
+  'delete',
+  'do',
+  'else',
+  'export',
+  'extends',
+  'finally',
+  'for',
+  'from',
+  'function',
+  'if',
+  'import',
+  'in',
+  'instanceof',
+  'interface',
+  'let',
+  'new',
+  'of',
+  'return',
+  'switch',
+  'throw',
+  'try',
+  'type',
+  'typeof',
+  'var',
+  'void',
+  'while',
+  'yield',
 ]);
 const literals = new Set(['true', 'false', 'null', 'undefined']);
-const span = (kind, value) => `<span class="syntax-${kind}">${escapeHtml(value)}</span>`;
+const span = (kind: string, value: string) => `<span class="syntax-${kind}">${escapeHtml(value)}</span>`;
 
-function quotedEnd(code, start, quote) {
+function quotedEnd(code: string, start: number, quote: string) {
   let index = start + 1;
   while (index < code.length) {
-    if (code[index] === '\\') { index += 2; continue; }
+    if (code[index] === '\\') {
+      index += 2;
+      continue;
+    }
     if (code[index++] === quote) break;
   }
   return index;
 }
 
-function regexEnd(code, start) {
+function regexEnd(code: string, start: number) {
   let index = start + 1;
   let inClass = false;
   while (index < code.length) {
     const char = code[index];
-    if (char === '\\') { index += 2; continue; }
+    if (char === '\\') {
+      index += 2;
+      continue;
+    }
     if (char === '[') inClass = true;
     else if (char === ']') inClass = false;
     else if (char === '/' && !inClass) {
@@ -38,7 +76,7 @@ function regexEnd(code, start) {
   return start + 1;
 }
 
-export function highlightCode(code) {
+export function highlightCode(code: string) {
   let output = '';
   let index = 0;
   let previousChar = '';
@@ -79,19 +117,28 @@ export function highlightCode(code) {
       }
     }
     if (/[A-Za-z_$]/.test(char)) {
-      const match = /^[A-Za-z_$][\w$]*/.exec(code.slice(index));
+      const match = /^[A-Za-z_$][\w$]*/.exec(code.slice(index))!;
       const word = match[0];
-      const kind = word === 'hbSDK' ? 'sdk' : literals.has(word) ? 'literal' : keywords.has(word) ? 'keyword' : previousChar === '.' ? 'property' : '';
+      const kind =
+        word === 'hbSDK'
+          ? 'sdk'
+          : literals.has(word)
+            ? 'literal'
+            : keywords.has(word)
+              ? 'keyword'
+              : previousChar === '.'
+                ? 'property'
+                : '';
       output += kind ? span(kind, word) : escapeHtml(word);
-      previousChar = word.at(-1);
+      previousChar = word.at(-1) ?? '';
       previousWord = word;
       index += word.length;
       continue;
     }
     if (/\d/.test(char)) {
-      const match = /^(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?n?)/.exec(code.slice(index));
+      const match = /^(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?n?)/.exec(code.slice(index))!;
       output += span('number', match[0]);
-      previousChar = match[0].at(-1);
+      previousChar = match[0].at(-1) ?? '';
       previousWord = '';
       index += match[0].length;
       continue;

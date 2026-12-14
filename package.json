@@ -30,17 +30,25 @@
     "companions": {
       "runner": {
         "displayName": "文字统计助手",
-        "capabilities": ["stdio"],
+        "capabilities": [
+          "stdio"
+        ],
         "targets": {
           "windows-x64": {
             "source": "companion/runner-windows-x64",
-            "entrypoint": { "kind": "executable", "path": "runner.exe" },
+            "entrypoint": {
+              "kind": "executable",
+              "path": "runner.exe"
+            },
             "elevation": "none",
             "args": []
           },
           "macos-arm64": {
             "source": "companion/runner-macos-arm64",
-            "entrypoint": { "kind": "executable", "path": "runner" },
+            "entrypoint": {
+              "kind": "executable",
+              "path": "runner"
+            },
             "elevation": "none",
             "args": []
           }
@@ -48,8 +56,12 @@
       }
     },
     "permissions": {
-      "companion": { "enabled": true },
-      "workspaceCards": { "enabled": true },
+      "companion": {
+        "enabled": true
+      },
+      "workspaceCards": {
+        "enabled": true
+      },
       "user_game_data": {
         "enabled": true,
         "resources": {
@@ -90,13 +102,18 @@
     "hb-sdk": "hb-sdk",
     "dev": "npm run build:companion && hb-sdk dev",
     "build:companion": "sh scripts/build-companion.sh",
-    "build": "npm run build:companion && hb-sdk build",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && npm run build:companion && hb-sdk build",
     "deploy": "hb-sdk remote deploy"
   },
   "dependencies": {
-    "@heybox/hb-sdk": "^0.10.1"
+    "@heybox/hb-sdk": "^0.10.1",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "vite": "^8.0.12"
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.12",
+    "vue-tsc": "^3.4.1"
   }
 }

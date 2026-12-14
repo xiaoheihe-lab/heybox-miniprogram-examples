@@ -6,26 +6,26 @@ import {
   region,
   text,
   viewDocument,
-} from '@heybox/hb-sdk/card-controller'
+} from '@heybox/hb-sdk/card-controller';
 
-const openNote = defineOpenMiniProgramAction()
+const openNote = defineOpenMiniProgramAction();
 
 function render(note: string) {
-  const content = note || '还没有备忘，打开小程序写一条'
+  const content = note || '还没有备忘，打开小程序写一条';
   return {
     cards: {
       'wukong-note': {
         documents: {
           '1x1': viewDocument([
-            region('main', 'ready', [text(content), button('打开备忘', { action: openNote() })]),
+            region('main', 'ready', [text(content), button('打开备忘', { action: openNote({}) })]),
           ]),
           '2x1': viewDocument([
-            region('main', 'ready', [text(content), button('打开备忘', { action: openNote() })]),
+            region('main', 'ready', [text(content), button('打开备忘', { action: openNote({}) })]),
           ]),
         },
       },
     },
-  }
+  };
 }
 
 export default defineWorkspaceCardsController({
@@ -34,8 +34,8 @@ export default defineWorkspaceCardsController({
   },
   actions: { 'open-note': openNote },
   async refresh(ctx) {
-    const saved = await ctx.storage?.getStorage({ key: 'example_wukong_workspace_note' })
-    const note = typeof saved?.data === 'string' ? saved.data : ''
-    return render(note)
+    const saved = await ctx.storage?.getStorage({ key: 'example_wukong_workspace_note' });
+    const note = typeof saved?.data === 'string' ? saved.data : '';
+    return render(note);
   },
-})
+});
