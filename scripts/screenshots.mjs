@@ -31,7 +31,8 @@ async function capture(name) {
   else preview('select', '--preset', 'pixel-9-pro', '--orientation', 'portrait');
   await page.reload();
   const app = page.frameLocator(info.selectors.app);
-  await app.locator('.home-hero img').evaluate((img) => img.decode());
+  if (desktop) await app.locator('.desk-nav').waitFor();
+  else await app.locator('.home-hero img').evaluate((img) => img.decode());
   if (name === 'category') {
     await app.locator('.category-card[data-id="data"]').click();
     await app.locator('.category-pager.is-ready #api-list [data-id="game-save"]').waitFor();
@@ -40,11 +41,10 @@ async function capture(name) {
     await app.locator('.workflow-facts').waitFor();
     await app.locator('.workflow-capabilities > summary').click();
   } else if (desktop) {
-    await app.locator('.route-home .side-link[data-id="content"]').click();
-    await app.locator('#api-list [data-id="sharing"]').click();
+    await app.locator('.desk-nav [data-id="sharing"]').click();
     await app.locator('[name="title"]').fill('周末一起打游戏');
     await app.locator('[name="desc"]').fill('周六晚八点，一起挑战隐藏关卡。');
-    await app.locator('.scenario-title h1').click();
+    await app.locator('.desk-toolbar h1').click();
   }
   await app.locator('body').evaluate(() => document.fonts.ready.then(() => true));
   // Allow the host's page transition to settle before capturing the entire device.

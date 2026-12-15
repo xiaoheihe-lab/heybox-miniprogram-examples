@@ -9,6 +9,8 @@ export function mountCategoryPager(
   onRefresh: (id: string) => Promise<void>,
 ) {
   let activeGroupId = id;
+  let panelWidth = 0;
+  let stripWidth = 0;
   const tabs = [...page.querySelectorAll<HTMLElement>('[data-category]')];
   const tabStrip = page.querySelector<HTMLElement>('.preview-segment-filter-secondary-tabs')!;
   const pager = page.querySelector<HTMLElement>('.category-pager')!;
@@ -73,7 +75,7 @@ export function mountCategoryPager(
     });
   };
   const commitSelection = () => {
-    if (pointerHeld || touchSettling) return;
+    if (pointerHeld || touchSettling || pager.clientWidth !== panelWidth) return;
     const width = pager.clientWidth;
     if (!width) return;
     const index = Math.max(0, Math.min(groups.length - 1, Math.round(pager.scrollLeft / width)));
@@ -93,11 +95,26 @@ export function mountCategoryPager(
     if (scrollRoot) scrollPositions.set(activeGroupId, scrollRoot.scrollTop);
     pager.scrollTo({
       left: index * pager.clientWidth,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+      behavior: !tabStrip.clientWidth || reducedMotion.matches ? 'instant' : 'smooth',
     });
   };
-  const observer = new ResizeObserver(queuePaint);
+  // 窗口缩放会改变每页宽度。按当前分类重定位，不能把旧滚动距离当作一次切换。
+  const alignSelection = () => {
+    panelWidth = pager.clientWidth;
+    stripWidth = tabStrip.clientWidth;
+    const index = groups.findIndex((entry) => entry.id === activeGroupId);
+    pager.scrollLeft = index * panelWidth;
+    const tab = tabs[index];
+    tabStrip.scrollLeft = tab.offsetLeft - (tabStrip.clientWidth - tab.clientWidth) / 2;
+  };
+  const observer = new ResizeObserver(() => {
+    if (pager.clientWidth && (pager.clientWidth !== panelWidth || tabStrip.clientWidth !== stripWidth)) {
+      alignSelection();
+    }
+    queuePaint();
+  });
   pages.forEach((panel) => observer.observe(panel));
+  observer.observe(tabStrip);
   tabStrip.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     const index = groups.findIndex((entry) => entry.id === activeGroupId);
@@ -246,10 +263,7 @@ export function mountCategoryPager(
       },
       { passive: true, signal: lifecycle.signal },
     );
-    const initialIndex = groups.findIndex((entry) => entry.id === activeGroupId);
-    pager.scrollLeft = initialIndex * pager.clientWidth;
-    const initialTab = tabs[initialIndex];
-    tabStrip.scrollLeft = initialTab.offsetLeft - (tabStrip.clientWidth - initialTab.clientWidth) / 2;
+    alignSelection();
     paintProgress();
     pager.classList.add('is-ready');
     pullCleanup = mountPullRefresh(page, scrollRoot, async () => {

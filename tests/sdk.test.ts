@@ -116,3 +116,30 @@ test('查询正常返回空会话时显示尚未启动', async () => {
 test.each(Object.keys(demos))('%s 有独立的本地示例函数', (id) => {
   expect(sourceFor(id)).toMatch(/^import hbSDK from '@heybox\/hb-sdk';\n\nconst run = /);
 });
+
+test('帖子和评论把 SDK html 作为子文本交给 hb-post，刷新后同步更新', async () => {
+  if (!customElements.get('hb-post')) customElements.define('hb-post', class extends HTMLElement {});
+  const html = '<span data-hb-emoji="cube_流口水"></span>';
+  const comment = { id: '1', author: { name: '读者' }, text: '[cube_流口水]', html, hasImages: true };
+  sdk.post.get.mockResolvedValueOnce({ ...post('摘要'), html: '<p>正文</p>' });
+  sdk.post.comments.list.mockResolvedValueOnce({ items: [comment] });
+  const root = discussion();
+  await vi.waitFor(() => expect(root.querySelectorAll('hb-post')).toHaveLength(2));
+  expect(root.querySelector('.discussion-post hb-post')?.textContent).toBe('<p>正文</p>');
+  const body = root.querySelector('.discussion-comment hb-post')!;
+  expect(body.textContent).toBe(html);
+  expect(body.childElementCount).toBe(0);
+  expect(root.querySelector('.discussion-image-note')).toBeTruthy();
+  sdk.post.comments.list.mockResolvedValueOnce({ items: [{ ...comment, html: '更新<br>内容' }] });
+  root.querySelector<HTMLButtonElement>('[data-discussion-task="refresh"]')!.click();
+  await vi.waitFor(() => expect(body.textContent).toBe('更新<br>内容'));
+});
+
+test('无 html 时保留原始文字和系统表情，不将尖括号解析为标签', async () => {
+  const text = '你好 🐱 <b>测试</b>';
+  sdk.post.comments.list.mockResolvedValueOnce({ items: [{ id: '1', author: {}, text, html: '' }] });
+  const root = discussion();
+  await vi.waitFor(() => expect(root.querySelector('.discussion-comment p')?.textContent).toBe(text));
+  expect(root.querySelector('.discussion-comment b')).toBeNull();
+  expect(root.querySelector('.discussion-excerpt')?.textContent).toBe('初始内容');
+});

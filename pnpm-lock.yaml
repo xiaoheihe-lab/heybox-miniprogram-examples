@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@heybox/hb-sdk':
-        specifier: ^0.10.1
-        version: 0.10.1(vite@8.4.2(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
+        specifier: ^0.10.2
+        version: 0.10.2(vite@8.4.2(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
       vue:
         specifier: ^3.5.47
         version: 3.5.47(typescript@5.9.3)
@@ -113,11 +113,11 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@heybox/hb-sdk-protocol@0.10.1':
-    resolution: {integrity: sha512-yv7CBI8Ior+MuYbzlOi7EBDvsBFiMB5X2HnhoqqdN3B+efztvvUjB/f6i+rlUW12HzsFTAAxf0QFT4p6MMMBgA==}
+  '@heybox/hb-sdk-protocol@0.10.2':
+    resolution: {integrity: sha512-UzdzqoNT51wIhGafzH42zC0b+sB3QQHUjcs+DCyT6FcSOek9RLCfBRtoeHcI4hktnwqdgGBmqPqR8qHBnqw9SA==}
 
-  '@heybox/hb-sdk@0.10.1':
-    resolution: {integrity: sha512-k2Y+XByzyem0bx/a+OHnnTtdrccnYe6FlNiALJCVjtA1MOQNxuzbeB1w/CuIlUci+fB7/cClqbU8WYucerJJbw==}
+  '@heybox/hb-sdk@0.10.2':
+    resolution: {integrity: sha512-oDkN5QUEeyxJjUCve7sQi43P5i0OG/sldvQ6EPTwCBNmpJPTtzSaA5w0eUokHrDXdQfUo8LdLXPWJYB+2Y1Dxw==}
     engines: {node: '>=22.20.0'}
     hasBin: true
     peerDependencies:
@@ -1099,11 +1099,11 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@heybox/hb-sdk-protocol@0.10.1': {}
+  '@heybox/hb-sdk-protocol@0.10.2': {}
 
-  '@heybox/hb-sdk@0.10.1(vite@8.4.2(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))':
+  '@heybox/hb-sdk@0.10.2(vite@8.4.2(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))':
     dependencies:
-      '@heybox/hb-sdk-protocol': 0.10.1
+      '@heybox/hb-sdk-protocol': 0.10.2
       '@jitl/quickjs-wasmfile-release-sync': 0.31.0
       '@msgpack/msgpack': 2.8.0
       fflate: 0.8.3

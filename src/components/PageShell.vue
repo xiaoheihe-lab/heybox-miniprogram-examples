@@ -38,22 +38,13 @@ function choose(id: string) {
     </strong>
     <span class="mini-nav-slot mini-nav-right" />
   </nav>
-  <header class="topbar">
-    <button class="brand" type="button" data-route="/home" @click="page !== 'home' && open('/home')">
-      <span class="brand-logo"><img :src="logoUrl" alt="" /></span>
-      <span>
-        小程序工坊
-        <b>API 实例</b>
-      </span>
-    </button>
-    <span class="topbar-meta">基于 hb-sdk</span>
-  </header>
   <div class="layout">
-    <aside class="sidebar">
+    <nav class="sidebar" aria-label="场景导航">
       <div class="sidebar-title">示例场景</div>
       <button
         class="side-link"
         :class="{ active: page === 'home' }"
+        :aria-current="page === 'home' ? 'page' : undefined"
         data-route="/home"
         @click="page !== 'home' && open('/home')"
       >
@@ -65,6 +56,7 @@ function choose(id: string) {
         :key="g.id"
         class="side-link"
         :class="{ active: g.id === active }"
+        :aria-current="g.id === active ? 'location' : undefined"
         data-route="/category"
         :data-id="g.id"
         @click="choose(g.id)"
@@ -73,8 +65,8 @@ function choose(id: string) {
         <span>{{ g.name }}</span>
         <small>{{ demoCountFor(g) }}</small>
       </button>
-      <div class="sidebar-foot">基于 @heybox/hb-sdk 0.10.1</div>
-    </aside>
+      <div class="sidebar-foot">hb-sdk 0.10.2</div>
+    </nav>
     <main class="main-content"><slot /></main>
   </div>
 </template>

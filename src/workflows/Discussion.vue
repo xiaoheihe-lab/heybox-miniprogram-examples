@@ -9,6 +9,8 @@ const comments = shallowRef<Awaited<ReturnType<typeof api.comments.list>>>();
 const busy = ref(false),
   feedback = ref('');
 const state = ref<{ title: string; description: string; retry: boolean }>();
+// SDK 注册自定义元素并在 Shadow DOM 内解析正文。旧环境的原始文本只用 Vue 插值。
+const supportsPost = !!window.customElements?.get('hb-post');
 const excerpt = computed(() => {
   const body =
     post.value?.text?.trim() ||
@@ -148,8 +150,11 @@ onUnmounted(() => {
           </span>
         </div>
         <h2>{{ post.title || '关联帖子' }}</h2>
-        <p v-if="excerpt" class="discussion-excerpt">{{ excerpt }}</p>
-        <img v-if="image" class="discussion-image" :src="image.url" alt="帖子配图" />
+        <hb-post v-if="supportsPost && post.html" class="discussion-body">{{ post.html }}</hb-post>
+        <template v-else>
+          <p v-if="excerpt" class="discussion-excerpt">{{ excerpt }}</p>
+          <img v-if="image" class="discussion-image" :src="image.url" alt="帖子配图" />
+        </template>
         <button class="discussion-open" data-discussion-task="open" @click="perform('open')">
           在社区查看全文 ↗
         </button>
@@ -182,10 +187,9 @@ onUnmounted(() => {
             <strong>{{ comment.author.name }}</strong>
             <small>{{ dateLabel(comment.createdAt) }}</small>
           </div>
-          <p>
-            {{ comment.text }}
-            <span v-if="comment.hasImages" class="discussion-image-note">· 含图片</span>
-          </p>
+          <hb-post v-if="supportsPost && comment.html" class="discussion-body">{{ comment.html }}</hb-post>
+          <p v-else-if="comment.text">{{ comment.text }}</p>
+          <span v-if="comment.hasImages" class="discussion-image-note">含图片</span>
           <button
             data-discussion-task="reply"
             :data-comment-id="comment.id"

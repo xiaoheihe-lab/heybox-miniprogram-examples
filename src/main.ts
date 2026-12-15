@@ -1,6 +1,7 @@
 import hbSDK, { type MiniProgramPageFactory } from '@heybox/hb-sdk';
 import { errorCode, unsupported, warnFailure } from './sdk-errors';
 import { createApp } from 'vue';
+import Desktop from './pages/Desktop.vue';
 import Home from './pages/Home.vue';
 import Category from './pages/Category.vue';
 import Scenario from './pages/Scenario.vue';
@@ -10,6 +11,7 @@ import { navigation, type PageNavigation, type Path } from './navigation';
 import './heybox-official.css';
 import './heybox-icons.css';
 import './app.css';
+import './pages/desktop.css';
 
 const root = document.querySelector<HTMLElement>('#app')!;
 function page(path: Path, params: unknown, nav: PageNavigation) {
@@ -18,11 +20,14 @@ function page(path: Path, params: unknown, nav: PageNavigation) {
   const group = path === '/category' && (groups.find((entry) => entry.id === id) ?? groups[0]);
   const element = document.createElement('div');
   element.className = 'app-shell route-' + (scenario ? 'scenario' : group ? 'category' : 'home');
-  const app = scenario
-    ? createApp(Scenario, { scenario })
-    : group
-      ? createApp(Category, { group })
-      : createApp(Home);
+  const desktop = document.documentElement.hasAttribute('data-desktop');
+  const app = group
+    ? createApp(Category, { group })
+    : desktop
+      ? createApp(Desktop, { initial: scenario || undefined })
+      : scenario
+        ? createApp(Scenario, { scenario })
+        : createApp(Home);
   app.provide(navigation, nav);
   app.mount(element);
   return { element, dispose: () => app.unmount() };
@@ -75,6 +80,8 @@ async function registerApplicationRoutes() {
     warnFailure('平台未知，继续尝试注册页面栈', error);
   }
   const isDesktop = ['windows', 'macos'].includes(platform);
+  // 桌面窗口由宿主绘制标题栏，缩窄窗口也不应出现手机状态栏。
+  document.documentElement.toggleAttribute('data-desktop', isDesktop);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const transition: 'none' | 'slide' = isDesktop || reduceMotion ? 'none' : 'slide';
   let homeNavigator: PageNavigation | undefined;

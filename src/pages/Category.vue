@@ -37,11 +37,10 @@ onBeforeUnmount(() => pager?.dispose());
       <span>继续下拉</span>
     </div>
     <div ref="surface" class="pull-surface">
-      <div class="page-nav">
-        <button class="back-button" data-back aria-label="返回总览" @click="back">‹</button>
-        <span>场景示例</span>
-      </div>
       <div class="page-intro">
+        <button type="button" class="back-button" data-back aria-label="返回上一页" @click="back">
+          <i class="hb-icon hb-icon-common_arrow_left_line" aria-hidden="true" />
+        </button>
         <div>
           <h1>{{ active.name }}</h1>
           <p>{{ groupDescription(active) }}</p>
@@ -52,6 +51,9 @@ onBeforeUnmount(() => pager?.dispose());
         data-hb-component="SegmentFilter-Secondary"
         aria-label="切换 API 分类"
       >
+        <button type="button" class="back-button" data-back aria-label="返回上一页" @click="back">
+          <i class="hb-icon hb-icon-common_arrow_left_line" aria-hidden="true" />
+        </button>
         <span class="preview-segment-filter-secondary-tabs" role="tablist">
           <button
             v-for="g in groups"

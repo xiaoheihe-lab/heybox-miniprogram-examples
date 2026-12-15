@@ -82,7 +82,7 @@ export const recipes = [
     group: 'advanced',
     title: '接入商家支付',
     description: '先整理商品、订单和结果回调，再接入收银台。',
-    condition: '合作能力暂不对外开放；当前 SDK 0.10.1 不支持运行此接口。',
+    condition: '仅限获批的合作小程序，需声明 external_checkout 并获批支付域名。',
     apiIds: ['commerce.openCheckout'],
   },
 ];

@@ -2,7 +2,7 @@
 
 [返回任务索引](../AGENTS.md) · [运行项目](../README.md#本地开发)
 
-[入口 HTML](../index.html) 提供 `#app`，由 [main.ts](../src/main.ts) 向 hb-sdk 注册页面。[Vite 配置](../vite.config.ts) 用 `miniappManifest()` 生成宿主需要的清单。每次入栈用 `createApp` 挂载独立的 Vue 3 页面，所有页面复用 [PageShell](../src/components/PageShell.vue)。
+[入口 HTML](../index.html) 提供 `#app`，由 [main.ts](../src/main.ts) 向 hb-sdk 注册页面。[Vite 配置](../vite.config.ts) 用 `miniappManifest()` 生成宿主需要的清单。每次入栈用 `createApp` 挂载独立的 Vue 3 页面，手机页面和分类页复用 [PageShell](../src/components/PageShell.vue)。PC 的首页和分享直达页使用[桌面布局](desktop.md#窗口与布局)，与手机共用体验组件和 [API 展示](../src/components/AbilityList.vue)。
 
 ## 页面栈与入口
 

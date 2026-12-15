@@ -56,3 +56,68 @@ test('原生导航保留旧分享链接并按卡片启动 ID 去重', async () =
   expect(push).toHaveBeenLastCalledWith('/scenario', { id: 'workspace-card' });
   expect(document.querySelector('.local-viewport')).toBeNull();
 });
+
+test('桌面分类页缩窄后按原分类定位，不用旧滚动距离切换分类', async () => {
+  const { mountCategoryPager } = await import('../src/category-pager');
+  const { groups } = await import('../src/catalog');
+  let resize!: () => void;
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(callback: () => void) { resize = callback; }
+    observe() {}
+    disconnect() {}
+  });
+  const page = document.querySelector<HTMLElement>('#app')!;
+  page.innerHTML = `
+    <main class="main-content">
+      <div class="preview-segment-filter-secondary-tabs">
+        ${groups.map(g => `<button data-category="${g.id}"></button>`).join('')}
+        <span class="category-tab-indicator"></span>
+      </div>
+      <div class="category-pager">${groups.map(() => '<div class="category-page"></div>').join('')}</div>
+    </main>`;
+  const pager = page.querySelector<HTMLElement>('.category-pager')!;
+  let width = 720;
+  Object.defineProperty(pager, 'clientWidth', { get: () => width });
+  const select = vi.fn();
+  const controller = mountCategoryPager(page, 'advanced', select, async () => {});
+  try {
+    resize();
+    width = 360;
+    pager.dispatchEvent(new Event('scrollend'));
+    resize();
+    expect(pager.scrollLeft).toBe(width * groups.findIndex(g => g.id === 'advanced'));
+    expect(select).not.toHaveBeenCalled();
+  } finally {
+    controller.dispose();
+  }
+});
+
+test('桌面端直接切换示例，切换开发面板保留邀请卡草稿', async () => {
+  const { createApp, nextTick } = await import('vue');
+  const { default: Desktop } = await import('../src/pages/Desktop.vue');
+  const { navigation } = await import('../src/navigation');
+  const { scenarios } = await import('../src/scenarios');
+  const nav = { push: vi.fn().mockResolvedValue(undefined), pop: vi.fn() };
+  const app = createApp(Desktop);
+  const root = document.querySelector<HTMLElement>('#app')!;
+  app.provide(navigation, nav);
+  app.mount(root);
+  try {
+    expect(root.querySelectorAll('.desk-item[data-id]')).toHaveLength(scenarios.length);
+    const input = root.querySelector<HTMLInputElement>('[name="title"]')!;
+    input.value = '未保存的邀请';
+    input.dispatchEvent(new Event('input'));
+    root.querySelectorAll<HTMLButtonElement>('.desk-tabs button')[1].click();
+    await nextTick();
+    expect(root.querySelector('.workflow-ability')).toBeTruthy();
+    expect(root.querySelector('[data-preview-title]')?.textContent).toBe(input.value);
+    root.querySelector<HTMLButtonElement>('.desk-item[data-id="feedback"]')!.click();
+    await nextTick();
+    expect(root.querySelector('.desk-toolbar h1')?.textContent).toBe('保存一张卡片');
+    expect(nav.push).not.toHaveBeenCalled();
+    root.querySelector<HTMLButtonElement>('.desk-group')!.click();
+    expect(nav.push).toHaveBeenCalledWith('/category', { id: 'experience' });
+  } finally {
+    app.unmount();
+  }
+});

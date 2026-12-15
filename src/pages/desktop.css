@@ -1,0 +1,100 @@
+/* 宿主窗口只占一屏，目录、操作区和开发面板独立滚动。 */
+.desk {
+  --rail: clamp(210px, 23vw, 248px);
+  --pad: clamp(16px, 2.5vw, 32px);
+  --rule: .5px solid var(--color-border-muted);
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+.desk :is(.desk-nav, .desk-main) { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.desk :is(.desk-tree, .desk-stage, .desk-output) { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.desk :where(.desk-menu, .desk-item, .desk-group, .desk-tabs > button) {
+  border: none; background: transparent; color: inherit; padding: 0;
+  display: inline-flex; align-items: center; gap: 8px; text-align: left;
+}
+.desk-nav { background: var(--color-bg-surface); border-right: var(--rule); }
+.desk-search, .desk-toolbar { display: flex; flex: none; align-items: center; gap: 10px; min-height: 54px; }
+.desk-search { padding: 0 12px; }
+.desk-search label { display: flex; gap: 7px; align-items: center; width: 100%; padding: 0 10px; background: var(--color-bg-subtle); border-radius: var(--radius-m-token); color: var(--color-text-tertiary); }
+.desk-search label:focus-within { box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+.desk-search kbd { font: 11px var(--font-family-app); color: var(--color-text-tertiary); white-space: nowrap; }
+.desk-search input { width: 100%; min-width: 0; border: 0; background: none; color: var(--color-text-primary); height: 31px; font-size: 13px; outline: none; }
+.desk-tree { flex: 1; padding: 0 8px 12px; }
+.desk-tree section + section { margin-top: 7px; }
+.desk-tree .desk-group, .desk-tree .desk-item { width: 100%; padding: 0 10px; border-radius: var(--radius-m-token); }
+.desk-tree .desk-group { min-height: 25px; font-size: 11px; font-weight: 500; justify-content: space-between; color: var(--color-text-tertiary); }
+.desk-tree .desk-item { min-height: 33px; font-size: 13px; }
+.desk-item i { color: var(--color-icon-secondary, var(--color-text-secondary)); font-size: 16px; }
+.desk-tree :is(.desk-item, .desk-group):hover { background: var(--color-bg-subtle); color: var(--color-text-primary); }
+.desk-tree .desk-item[aria-current] { background: var(--color-bg-control-secondary); font-weight: 600; }
+.desk-tree .desk-item[aria-current] i { color: inherit; }
+.desk-empty { font-size: 12px; text-align: center; color: var(--color-text-tertiary); }
+.desk-foot { display: flex; justify-content: space-between; border-top: var(--rule); padding: 10px 16px; font-size: 11px; color: var(--color-text-tertiary); }
+.desk .desk-menu { display: none; }
+.desk-toolbar { border-bottom: var(--rule); padding: 10px var(--pad); flex-wrap: wrap; }
+.desk-versions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.desk-toolbar h1 { margin: 0; font-size: 17px; font-weight: 600; }
+.desk-toolbar .scenario-share { margin-left: auto; min-width: 0; }
+.desk-stage { flex: 1; padding: 20px var(--pad); }
+.desk-description { margin: 0 0 18px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.6; }
+.desk-stage:has(.workflow-lead p):not(:has(.invite-editor)) .desk-description { display: none; }
+.desk .workflow-lead p { font-size: 13px; line-height: 1.6; }
+.desk .workflow { padding: 0; margin: 0; background: none; border: 0; }
+.desk .workflow-display:not(.is-error) { border: none; border-radius: var(--radius-m-token); }
+.desk .workflow-button { min-height: 34px; font-weight: 500; }
+.desk .workflow-field :is(input, textarea, select) { border: var(--rule); background: var(--color-bg-surface); }
+.desk .workflow-field > span { color: var(--color-text-primary); font-weight: 500; }
+.desk .share-preview-card { background: var(--color-bg-surface); border: var(--rule); }
+.desk .workflow-origin { color: var(--color-text-tertiary); font-size: 12px; }
+.desk .share-preview-card > span { display: flex; align-items: center; gap: 7px; }
+.desk .share-preview-card > span img { border-radius: 4px; }
+.desk .share-preview-card > strong { margin-top: 20px; }
+.desk .workflow-display p { font-size: 12px; }
+.desk .invite-editor ~ .workflow-display:has(.workflow-placeholder) { display: none; }
+.desk .invite-editor + .workflow-actions { margin-top: 20px; }
+.desk-tabs button[aria-pressed] + .desk-fold { margin-left: auto; }
+.desk-tools { display: flex; flex-direction: column; flex: none; height: clamp(164px, 28vh, 320px); border-top: var(--rule); }
+.desk-tools.is-collapsed { height: auto; }
+.desk-tabs { display: flex; align-items: center; gap: 20px; border-bottom: var(--rule); padding: 0 var(--pad); font-size: 13px; color: var(--color-text-secondary); }
+.desk-tabs > button { min-height: 43px; white-space: nowrap; }
+.desk-tabs > button:hover { color: var(--color-text-primary); }
+.desk-tabs > button[aria-pressed=true] { font-weight: 600; color: var(--color-text-primary); box-shadow: inset 0 -2px currentColor; }
+.desk-tabs .desk-copy { margin-left: auto; background: var(--color-bg-control-secondary); color: var(--color-text-primary); padding: 0 10px; border-radius: var(--radius-m-token); min-height: 28px; font-size: 12px; }
+.desk-tabs .desk-copy:hover { opacity: .75; }
+.desk-output { padding: 0 var(--pad) 16px; font-size: 13px; line-height: 1.7; }
+.desk-output > p { margin: 14px 0 10px; }
+.desk-output > details:first-child { border-top: none; }
+.desk-output > details:not(.workflow-ability) > summary { color: var(--color-text-secondary); font-size: 12px; cursor: pointer; }
+.desk-output pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.desk-output > details > pre { font: inherit; color: var(--color-text-secondary); }
+@media (max-width: 700px) {
+  .desk { display: block; }
+  .desk .desk-main, .desk .desk-nav { height: 100%; }
+  .desk:not(.is-browsing) .desk-nav, .desk.is-browsing .desk-main { display: none; }
+  .desk .desk-menu { display: inline-flex; flex: none; min-height: 32px; font-size: 14px; }
+  .desk .desk-tree .desk-item { min-height: 38px; }
+  .desk-toolbar { gap: 6px; padding-block: 6px; }
+  .desk-toolbar h1 { flex: 1; min-width: 0; font-size: 16px; }
+  .desk-versions { flex-basis: 100%; order: 1; }
+  .desk-toolbar .back-button { margin-left: 0; }
+  .desk .invite-card { padding: 0; border: 0; background: transparent; }
+  .desk .invite-card > span { display: none; }
+  .desk .invite-card .workflow-field:first-of-type { margin-top: 0; }
+  .desk-toolbar .scenario-share { font-size: 12px; }
+  .desk-tabs { gap: 10px; font-size: 12px; overflow-x: auto; }
+  .desk-tools { height: 25vh; }
+  .desk-toolbar .scenario-share { margin-block: 0; }
+  .desk .desk-search kbd { display: none; }
+  .desk .desk-nav .desk-menu { white-space: nowrap; }
+  .desk-stage { padding-top: 12px; }
+}
+
+@media (min-width: 701px) {
+  .desk .workflow:has(.pc-note-preview) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .desk .workflow:has(.pc-note-preview) > * { grid-column: 1 / -1; }
+  .desk .workflow:has(.pc-note-preview) > .pc-note-preview { grid-area: 2 / 2; margin: 0; }
+  .desk .workflow .pc-note-preview + label { grid-area: 2 / 1; margin: 0; }
+  .desk .pc-note-preview + label textarea { flex: 1; resize: vertical; }
+}

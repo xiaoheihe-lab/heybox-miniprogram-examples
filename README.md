@@ -1,6 +1,6 @@
 # 小程序工坊 API 实例
 
-基于 Vue 3、TypeScript、Vite 和 `@heybox/hb-sdk 0.10.1` 的开发者示例合集。首页从用户想做的事进入；场景页先体验操作，再按需复制任务给 Agent。API 与源码折叠在实现区域。
+基于 Vue 3、TypeScript、Vite 和 `@heybox/hb-sdk 0.10.2` 的开发者示例合集。首页从用户想做的事进入；场景页先体验操作，再按需复制任务给 Agent。API 与源码折叠在实现区域。
 
 当前有 13 个场景，覆盖环境、设备反馈、账号、分享、讨论、本地与云端数据、文件、PC 辅助程序、工作区卡片和生命周期。分类页把场景与 8 组开发参考分开；需要权限、服务端、关联内容或真实客户端条件的能力不模拟成功结果。`device.executeProtocol` 和 `commerce.openCheckout` 暂不对普通开发者开放，`reportError` 需要 SDK 0.10.2。
 
@@ -14,7 +14,7 @@
 
 **桌面端 · 制作邀请卡**
 
-编辑标题和介绍，下方的分享卡片会实时更新。
+从左侧选择示例。编辑邀请卡时右侧实时预览，底部可复制 Agent 任务或查看 API 和代码。
 
 [![桌面端完整窗口，包含标题栏、侧边导航和邀请卡实时预览](docs/screenshots/desktop-window.png)](docs/screenshots/desktop-window.png)
 

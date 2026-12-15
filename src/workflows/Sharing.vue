@@ -4,6 +4,9 @@ import { useTask } from './task';
 import { demos } from '../demos';
 import hbSDK from '@heybox/hb-sdk';
 import Output from './Output.vue';
+import icon from '../../assets/icon.png';
+
+const desktop = document.documentElement.hasAttribute('data-desktop');
 
 const { busy, result, show, run } = useTask();
 const title = ref('一起看看这个小程序'),
@@ -33,22 +36,25 @@ async function copy() {
     <h2>做一张邀请卡</h2>
     <p>改好文字后，卡片会立即更新。</p>
   </div>
-  <div class="invite-card">
-    <span>编辑卡片</span>
-    <label class="workflow-field">
-      <span>标题</span>
-      <input name="title" v-model="title" />
-    </label>
-    <label class="workflow-field">
-      <span>介绍</span>
-      <input name="desc" v-model="desc" />
-    </label>
-  </div>
-  <div class="share-preview-card" ref="preview" data-share-preview>
-    <span>小黑盒小程序</span>
-    <strong data-preview-title>{{ title.trim() || '一起看看这个小程序' }}</strong>
-    <p data-preview-desc>{{ desc.trim() || '分享一张来自小黑盒的邀请卡' }}</p>
-    <div class="share-watermark-space" aria-hidden="true"></div>
+  <div class="invite-editor">
+    <div class="invite-card">
+      <span>编辑卡片</span>
+      <label class="workflow-field">
+        <span>标题</span>
+        <input name="title" v-model="title" />
+      </label>
+      <label class="workflow-field">
+        <span>介绍</span>
+        <textarea v-if="desktop" name="desc" rows="3" v-model="desc" />
+        <input v-else name="desc" v-model="desc" />
+      </label>
+    </div>
+    <div class="share-preview-card" ref="preview" data-share-preview>
+      <span><img v-if="desktop" :src="icon" alt="" width="20" height="20" />小黑盒小程序</span>
+      <strong data-preview-title>{{ title.trim() || '一起看看这个小程序' }}</strong>
+      <p data-preview-desc>{{ desc.trim() || '分享一张来自小黑盒的邀请卡' }}</p>
+      <div class="share-watermark-space" aria-hidden="true"></div>
+    </div>
   </div>
   <div class="workflow-actions">
     <button

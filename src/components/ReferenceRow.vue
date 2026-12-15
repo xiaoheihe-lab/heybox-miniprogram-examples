@@ -38,8 +38,7 @@ const code = computed(() => sourceFor(props.item.id));
       <span class="row-end"><i class="hb-icon hb-icon-common_arrow_down_line" /></span>
     </summary>
     <div class="reference-detail">
-      <p v-if="item.id === 'commerce.openCheckout'">当前 SDK 0.10.1 不包含此接口，合作权限暂不开放。</p>
-      <p v-if="item.id === 'reportError'">此接口从 SDK 0.10.2 加入，当前项目需升级后接入。</p>
+      <p v-if="item.id === 'commerce.openCheckout'">仅向获批的合作小程序开放。</p>
       <CopyButton
         class="reference-agent-button"
         :data-copy-reference="item.id"
